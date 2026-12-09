@@ -2,7 +2,7 @@
 
 Written for: Priya Nair, Sales Analytics. Not for Dan.
 
-I rebuilt your table from the data pack with your definitions (connected call of 2 minutes or more, size-band comparison, October 2025 to September 2026). It matches exactly: 30,534 sold-outs, 8,628 / 5,675 / 16,231, £36.53 / £20.29 / £18.98, weighted difference £11.08. `scripts/replicate_memo.mjs` does it. The arithmetic is right and the direction is right. My questions are about what the £11 can be used for.
+I rebuilt your table from the data pack with your definitions (connected call of 2 minutes or more, size-band comparison, October 2025 to September 2026). It matches exactly: 30,534 sold-outs, 8,628 / 5,675 / 16,231, £36.53 / £20.29 / £18.98, weighted difference £11.08. `scripts/replicate_memo.ts` does it. The arithmetic is right and the direction is right. My questions are about what the £11 can be used for.
 
 ## Where we agree
 Calls help. Using ten prior-GP bands inside each size band your £11.08 becomes £10.07; five different adjustments of mine give £9.60 to £10.20 per call attempt. No disagreement on the size of the effect for deals where calls work.

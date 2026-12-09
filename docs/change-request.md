@@ -4,16 +4,16 @@
 
 ## What changes
 - `routing/plan.py` and `routing/suppressions.py` read `input/suppressions.csv` when `suppress_soldout_tasks` is `true` and drop those sold-out tasks. The switch ships **off**; with it off, output is byte-identical to 2.15.0 (golden-file test).
-- A nightly job writes the file: deals with a live auto-replenish schedule made by `merchant_ops` (not bulk), minus a 20% holdout chosen by a hash of the deal id. Holdout deals keep their tasks. About 1,230 deals today. The reference generator is `scripts/gen_suppressions.mjs`; any producer of the same CSV will do.
+- A nightly job writes the file: deals with a live auto-replenish schedule made by `merchant_ops` (not bulk), minus a 20% holdout chosen by a hash of the deal id. Holdout deals keep their tasks. About 1,230 deals today. The reference generator is `scripts/gen_suppressions.ts`; any producer of the same CSV will do.
 - No other config, priors or ranking changes. The prod priors in `env_overrides.json` are untouched.
 
 ## Why
-About 21% of sold-out tasks are on deals that refill on a schedule. In about 7,000 past sold-outs a call added about £0.40 GP (weekly +£0.90, fortnightly +£0.70, monthly +£0.70; 90% ranges −£0.90 to +£2.20; 96% restock regardless). Suppressing therefore costs at most about £1.70 a task, against £5.40 of rep time. That is about 127 tasks and 25 rep-hours a week.
+About 21% of sold-out tasks are on deals that refill on a schedule. In about 7,000 past sold-outs on live `merchant_ops` schedules (the deals this change touches; bulk excluded), a call attempt added about £0.70 GP after adjusting for prior GP (90% range −£0.10 to +£1.60; 96% restock regardless). Suppressing therefore costs at most about £1.60 a task, against £5.40 of rep time. Including bulk schedules the figure is £0.40, and on Priya's connected-call definition £1.58 raw; the range here is from `scripts/estimate.ts`. That is about 127 tasks and 25 rep-hours a week.
 
 ## Risk
 | Risk | Size | Control |
 |---|---|---|
-| A suppressed deal needed a call after all | GP change per task −£1.70 to +£0.90 from history | 20% holdout; weekly readout; stop rule below |
+| A suppressed deal needed a call after all | GP change per task −£1.57 to +£0.09 from history | 20% holdout; weekly readout; stop rule below |
 | Schedule exists but doesn't fire | Monthly schedules take about 16 days to restock (p90 27) | Weekly check: suppressed deals restocked within 30 days must stay above 90% |
 | Nightly job fails, file goes stale | Tasks return as today | Rows older than 7 days are ignored (tested). 7 is a judgement: schedules end about 7 a week (0.5% of live), so a week-old file wrongly suppresses about 0.5% of deals; shorter would bring all tasks back after a long weekend |
 | Promised callback dropped | None | Promised callbacks are never suppressed (tested; the test fails if the guard is removed) |
@@ -37,7 +37,7 @@ Stop (switch off) if any of these:
 3. Within-30-day restocks on suppressed deals fall below 90%.
 4. Merchant Ops sees a merchant left sold out more than 14 days with no restock and no task.
 
-Real number: `node scripts/holdout_readout.mjs <go-live date>`. First firm read Mon 10 May 2027 if live on 14 Jan; the sample is too small for a firm read before about 12 weeks.
+Real number: `npx tsx scripts/holdout_readout.ts <go-live date>`. First read Mon 10 May 2027 if live on 14 Jan (12 weeks of sold-outs plus the 30-day outcome; a rule of thumb, replayed on history afterwards). It can show whether suppression loses more than the £5.40 of rep time per task (caught in about 95% of simulated 12-week runs at 20%; false alarm 3% to 7% for a single read, more with weekly looks). It cannot tell −£0.70 from zero (90% range about ±£2.3). History has no peak season, so treat all of this as untested for Nov to Dec.
 
 ## Open questions
 - **Greg: who generates `suppressions.csv` each night?** Hana confirms nobody owns a job today, so this change does nothing until someone does. Ours is a reference generator only.
