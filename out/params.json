@@ -1,17 +1,17 @@
 {
- "upliftRate": 0.0373,
+ "upliftRate": 0.0402,
  "upliftRateRange90": [
-  0.0345,
-  0.0398
+  0.037,
+  0.0432
  ],
- "upliftRateFebCheck": 0.0209,
- "upliftRateLow": 0.0209,
- "upliftRateHigh": 0.0398,
+ "upliftRateFebCheck": 0.0401,
+ "upliftRateLow": 0.0338,
+ "upliftRateHigh": 0.0432,
  "pBigRaise": {
-  "A": 0.068,
-  "B": 0.063,
-  "C": 0.06,
-  "D": 0.062
+  "A": 0.071,
+  "B": 0.066,
+  "C": 0.065,
+  "D": 0.071
  },
  "excessRefunds": {
   "A": 223,

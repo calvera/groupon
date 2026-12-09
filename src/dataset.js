@@ -30,7 +30,7 @@ export function buildDataset(dir = 'data/') {
 
   return so.map((r) => {
     const a = acts[r.sold_out_id] ?? [];
-    const calls = a.filter((x) => x.type === 'call').map((x) => x.subject);
+    const calls = a.filter((x) => x.type === 'call' && x.subject !== 'Deal Alert sent').map((x) => x.subject); // 'Deal Alert sent' is an automated alert logged as a call
     const m = merchants[r.merchant_id];
     const outcome = calls.includes('Restock call - cap raised') ? 'raised' : calls.includes('Restock call - no change') ? 'nochange' : calls.length ? 'noanswer' : 'nocall';
     return {

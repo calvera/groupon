@@ -29,8 +29,8 @@ test('deal-change reply on a small merchant is still a call, and the quote is ca
 test('large size-A merchant gets the refund warning', () => assert.match(recommend({ ...base, sizeBand: 'A', priorMonthlyGp: 2000 }).why, /1\.5x/));
 test('refund risk can turn a mid-size A merchant into a skip', () => assert.equal(act({ sizeBand: 'A', priorMonthlyGp: 300 }), 'skip'));
 test('break-even is stable under the default params', () => {
-  assert.equal(act({ priorMonthlyGp: 170 }), 'skip');
-  assert.equal(act({ priorMonthlyGp: 190 }), 'call');
+  assert.equal(act({ priorMonthlyGp: 160 }), 'skip');
+  assert.equal(act({ priorMonthlyGp: 185 }), 'call');
 });
 
 test('do-not-contact merchant who asks for a raise: flag to Ops, never a call', () => {

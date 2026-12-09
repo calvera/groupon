@@ -9,8 +9,8 @@ const perWeek = rows.length / weeks;
 const covered = rows.filter((r) => r.autoReplenish).length / rows.length;
 const nFull = perWeek * covered, nHold = nFull * 0.8;
 const timeValue = 12 * p.costPerMinute;
-// GP effect per suppressed task, 90% range from history (adjusted, live non-bulk schedules): about -£1.7 to +£0.6
-const gp = { low: -1.7, high: 0.6 };
+// GP change per suppressed task = minus the call uplift on live schedules (+£0.4, 90% range -£0.9 to +£1.7), assuming every such task would have been called
+const gp = { low: -1.7, high: 0.9 };
 const f = (x) => '£' + Math.round(x).toLocaleString('en-GB');
 console.log({ soldOutsPerWeek: Math.round(perWeek), shareOnLiveSchedule: +covered.toFixed(3), tasksRemovedPerWeekFull: Math.round(nFull), withHoldout20pct: Math.round(nHold) });
 console.log(`rep time freed: ${Math.round((nFull * 12) / 60)} hours/week at full rollout (${Math.round((nHold * 12) / 60)} during the holdout)`);

@@ -2,14 +2,14 @@ import { avg } from './dataset.js';
 
 /**
  * Call-attempt uplift in £ GP over 30 days: difference of called vs uncalled means within
- * prior-GP deciles, weighted by called count. Rows need gp30, priorMonthlyGp, called.
+ * prior-GP deciles (optionally crossed with extraStrata(row)), weighted by called count. Rows need gp30, priorMonthlyGp, called.
  */
-export function uplift(sub, minCell = 5) {
+export function uplift(sub, minCell = 5, extraStrata = () => '') {
   const order = sub.map((r, i) => [r.priorMonthlyGp, i]).sort((a, b) => a[0] - b[0]);
   const decile = new Array(sub.length);
   order.forEach(([, i], rank) => { decile[i] = Math.min(9, Math.floor((rank / sub.length) * 10)); });
   const g = {};
-  sub.forEach((r, i) => { (g[decile[i]] ??= { c: [], n: [] })[r.called ? 'c' : 'n'].push(r.gp30); });
+  sub.forEach((r, i) => { (g[decile[i] + extraStrata(r)] ??= { c: [], n: [] })[r.called ? 'c' : 'n'].push(r.gp30); });
   let num = 0, w = 0;
   for (const k in g) {
     if (g[k].c.length < minCell || g[k].n.length < minCell) continue;

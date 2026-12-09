@@ -8,12 +8,12 @@
 - No other config, priors or ranking changes. The prod priors in `env_overrides.json` are untouched.
 
 ## Why
-About 21% of sold-out tasks are on deals that refill on a schedule. In about 7,000 past sold-outs a call added £0 GP (weekly −£0.30, fortnightly +£0.10, monthly +£0.20, each ±£1.50; 96% restock regardless). That is about 127 tasks and 25 rep-hours a week.
+About 21% of sold-out tasks are on deals that refill on a schedule. In about 7,000 past sold-outs a call added about £0.40 GP (weekly +£0.90, fortnightly +£0.70, monthly +£0.70; 90% ranges −£0.90 to +£2.20; 96% restock regardless). Suppressing therefore costs at most about £1.70 a task, against £5.40 of rep time. That is about 127 tasks and 25 rep-hours a week.
 
 ## Risk
 | Risk | Size | Control |
 |---|---|---|
-| A suppressed deal needed a call after all | Range per task −£1.70 to +£0.60 from history | 20% holdout; weekly readout; stop rule below |
+| A suppressed deal needed a call after all | GP change per task −£1.70 to +£0.90 from history | 20% holdout; weekly readout; stop rule below |
 | Schedule exists but doesn't fire | Monthly schedules take about 16 days to restock (p90 27) | Weekly check: suppressed deals restocked within 30 days must stay above 90% |
 | Nightly job fails, file goes stale | Tasks return as today | Rows older than 7 days are ignored (tested) |
 | Promised callback dropped | None | Promised callbacks are never suppressed (tested; the test fails if the guard is removed) |
@@ -36,5 +36,6 @@ Stop (switch off) if any of these:
 Real number: `node scripts/holdout_readout.mjs <go-live date>`. First firm read Mon 10 May 2027 if live on 14 Jan; the sample is too small for a firm read before about 12 weeks.
 
 ## Open questions
-- Hana: is the March patch in `env_overrides.json` (0.46 vs 0.43) still needed? Who owns the nightly file job?
+- **Greg: who generates `suppressions.csv` each night?** Hana confirms nobody owns a job today, so this change does nothing until someone does. Ours is a reference generator only.
 - Greg: do schedules reliably fire? Can any of this run during the freeze?
+- Hana: the `env_overrides.json` priors (0.46 vs 0.43) are the only thing in that file and are left untouched. They are a config change that needs Greg's review, so we did not change them. Ranking order depends only on called minus left-alone times value, so priors affect displayed GP, not the order.

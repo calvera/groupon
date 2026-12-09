@@ -26,9 +26,9 @@ Reps' marks (agree/disagree with a reason) append to `out/marks.jsonl`.
 
 ## What we found
 
-- **Priya's memo is right about the raw gap and wrong about the cause.** Called sold-outs earn £33 GP in the next 30 days, uncalled £18. Reps call the big merchants. Adjusted for the merchant's prior GP, a call attempt adds about **£9.50** (90% range £8.75 to £10.10). In February 2026, when reps called about 75% of everything in every size band, it is about **£5**. We carry that month as the low end.
-- **Calls on auto-replenished deals add nothing.** Weekly, fortnightly and monthly schedules: adjusted uplift −£0.3, +£0.1, +£0.2, each within about ±£1.5. 96% restock anyway. About 21% of sold-outs are on a live schedule.
-- **Small merchants don't pay for the call.** Uplift is about 3.7% of prior monthly GP, a call costs 12 minutes. Break-even is about £150 a month of GP for size C and D, £180 for B and £560 for A (refund risk is heavy there). On today's list 19 of 36 tasks fall below it.
+- **Priya's memo is right about the raw gap and wrong about the cause.** Called sold-outs earn £33 GP in the next 30 days, uncalled £18. Reps call the big merchants. Adjusted for the merchant's prior GP, a call attempt adds about **£10** (90% range £9.40 to £10.95). Finer adjustment (by category, size, rep, month, more bins) gives £9.60 to £10.20, so we use £8.60 to £10.95 as the range. Unmeasured selection could still push the true value lower; only the holdout settles it.
+- **Calls on auto-replenished deals add nothing.** Weekly, fortnightly and monthly schedules: adjusted uplift +£0.90, +£0.70, +£0.70 (each range spans £0: −£0.90 to +£2.20). 96% restock anyway. About 21% of sold-outs are on a live schedule.
+- **Small merchants don't pay for the call.** Uplift is about 4% of prior monthly GP, a call costs 12 minutes. Break-even is about £140 a month of GP for size C and D, £170 for B and £535 for A (refund risk is heavy there). On today's list 15 of 36 tasks fall below it.
 - **The effect comes from conversations, not attempts.** A call that gets no answer looks like no call.
 - **Big raises cause refunds.** Raising a cap by 1.5x or more is followed by about £223 extra refunds for size-A merchants, £19 for B, about nothing for C and D. About 6% of calls end in such a raise.
 
@@ -44,13 +44,18 @@ No API key was available, so the reading was done by Claude subagents (sessions 
 What the notes told us:
 
 - Most reply themes **do not** separate call value beyond noise (ranges are wide; replies cover about 6% of sold-outs).
-- "I already raised it via the link" (n=132): uplift about £0. The tool says check the cap first.
-- "Wants to change the deal" (n=192): about £18, range £4 to £28. These are conversations; the tool says call.
+- "I already raised it via the link" (n=132): £11, range −£5 to +£27, so no evidence to skip. The tool only says to look at the live cap first.
+- "Wants to change the deal" (n=192): about £23, range £9 to £33, the best of any theme. These are conversations; the tool says call.
+- "Merchant is away or out of office" (n=439): £13, range £5 to £19. The tool says try later, not skip.
 - "We have auto top-up" in the text, with no schedule on file, is **not** a reason to skip (n=98, range −£10 to £38). Only the schedule table is used to suppress.
 - A do-not-contact merchant replied asking for a raise. The tool says ask Ops, not call.
 - Rep notes are mostly written after wins, so they overstate what works. Reviews and refund reasons don't tie to a specific cap. That is why only replies are labelled in bulk.
 
 **Not done: the check against a rep who knows these merchants.** `out/rep_check.csv` is ready for one. Until someone fills it in, treat the advice as unvalidated by a human.
+
+## A data problem we found
+
+1,430 activities with subject "Deal Alert sent" are logged as type `call`. They are automated alerts, not rep calls. Our first estimate counted them as calls, which also made February 2026 look like a campaign month and gave a false low estimate of £5. They are now excluded (`src/dataset.js`). Worth fixing at source and telling Hana.
 
 ## Decisions
 
@@ -84,7 +89,7 @@ What the notes told us:
 |---|---|
 | Notes, reviews and refund text mined at scale | Replies are the only text tied to a specific sold-out. Others were sampled only. |
 | Regex rules for themes | Failed on negation. A language model has to read it. |
-| Regression or propensity model for uplift | Decile adjustment, a placebo check and the February month agree on direction. More modelling would not beat a holdout. |
+| Regression or propensity model for uplift | Five different stratifications agree within £0.60 and a placebo on history shows no phantom effect. More modelling would not beat a holdout. |
 | Per-rep, per-category and seasonal effects | Not enough time. Possible later from the same table. |
 | Suppressing bulk schedules, small merchants, or "do not bother" themes | Not enough evidence, or a bigger change than a freeze can carry. The tool advises on small merchants; routing does not act on it. |
 | Marks feeding back into the model | Needs volume first. |
