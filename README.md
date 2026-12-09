@@ -63,7 +63,7 @@ Reproduced exactly (`scripts/replicate_memo.mjs`, feedback in `docs/memo-review.
 
 ## A data problem we found
 
-1,430 activities with subject "Deal Alert sent" are logged as type `call`. They are automated alerts, not rep calls. Our first estimate counted them as calls, which also made February 2026 look like a campaign month and gave a false low estimate of £5. They are now excluded (`src/dataset.js`). Worth fixing at source and telling Hana.
+1,430 activities with subject "Deal Alert sent" are logged as type `call`. All are on one rep id (R16), last 0 to 4 seconds, and fall on 24 days in February 2026, so a system wrote them under that id (probably the alerts service during the CRM migration), not a person. A scan for other automated-looking rows found none: the only calls under 10 seconds are 364 "No answer" calls spread across all reps at about 2% each, and every real restock call lasts at least 130 seconds. Our first estimate counted them as calls, which also made February 2026 look like a campaign month and gave a false low estimate of £5. They are now excluded (`src/dataset.js`). Worth fixing at source and telling Hana.
 
 ## Decisions
 
