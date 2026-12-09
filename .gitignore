@@ -7,3 +7,7 @@ out/label_cache.json
 out/labels_*.json
 out/flagged_*.json
 out/merchant_flags.json
+ai-sessions/
+out/replies_*.json
+out/sample_*.json
+out/rep_check*.csv
