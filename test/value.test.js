@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { callValue, worthCalling, DEFAULT_PARAMS } from '../src/value.js';
 
-const P = { ...DEFAULT_PARAMS, upliftRate: 0.05, minutes: 10, costPerMinute: 0.5, pBigRaise: 0.1, excessRefunds: { A: 100, B: 0 } };
+const P = { ...DEFAULT_PARAMS, upliftRate: 0.05, minutes: 10, costPerMinute: 0.5, pBigRaise: { A: 0.1, B: 0.1 }, excessRefunds: { A: 100, B: 0 } };
 
 test('net = uplift - rep time - refund risk', () => {
   const v = callValue({ priorMonthlyGp: 400, sizeBand: 'A' }, P);

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Today's sold-outs</title>
+<style>
+:root{--call:#0a7d4b;--skip:#8a8f98;--other:#b36b00;--bg:#f6f7f9;--ink:#15181d}
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;background:#fff;padding:12px 16px;border-bottom:1px solid #e3e5e8;z-index:1}
+h1{font-size:18px;margin:0}header small{color:#5b6270}
+nav{display:flex;gap:8px;margin-top:8px}nav button{flex:1;padding:8px;border:1px solid #cfd3d9;background:#fff;border-radius:8px;font-size:14px}
+nav button[aria-pressed=true]{background:var(--ink);color:#fff}
+main{padding:12px;display:grid;gap:10px;max-width:640px;margin:auto}
+.card{background:#fff;border-radius:12px;padding:14px;border-left:6px solid var(--skip);box-shadow:0 1px 2px #0001}
+.card.call{border-color:var(--call)}.card.other{border-color:var(--other)}
+.card h2{font-size:16px;margin:0 0 2px}.meta{color:#5b6270;font-size:13px}
+.head{font-weight:600;margin:8px 0 2px}.call .head{color:var(--call)}.other .head{color:var(--other)}
+.money{font-size:13px;color:#3a4150}blockquote{margin:8px 0;padding:6px 10px;border-left:3px solid #d5d8dd;color:#3a4150;font-size:14px}
+details{margin-top:8px}summary{cursor:pointer;color:#2457c5;font-size:14px;padding:6px 0}
+textarea{width:100%;min-height:60px;font:inherit;padding:8px;border:1px solid #cfd3d9;border-radius:8px}
+.row{display:flex;gap:8px;margin-top:6px}.row button{flex:1;padding:12px;border:0;border-radius:8px;font-size:15px;color:#fff}
+.ok{background:var(--call)}.no{background:#b3261e}.done{color:var(--call);font-size:14px;margin-top:6px}
+</style></head><body>
+<header><h1>Today's sold-outs</h1><small id="sub"></small>
+<nav id="tabs"></nav></header><main id="list"></main>
+<script>
+const K=new URLSearchParams(location.search).get('k'),q=K?'?k='+encodeURIComponent(K):'';
+let cards=[],tab='all';const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const gbp=x=>(x<0?'-':'')+'£'+Math.abs(Math.round(x));
+function render(){
+  const n=a=>cards.filter(c=>c.action===a).length;
+  document.getElementById('sub').textContent=`${n('call')} to call · ${n('other')} check · ${n('skip')} skip`;
+  document.getElementById('tabs').innerHTML=[['all','All'],['call','Call'],['other','Check'],['skip','Skip']].map(([k,l])=>`<button aria-pressed="${tab===k}" data-t="${k}">${l}</button>`).join('');
+  document.getElementById('list').innerHTML=cards.filter(c=>tab==='all'||c.action===tab).map(c=>`
+  <article class="card ${c.action}" data-id="${esc(c.taskId)}"><h2>${esc(c.merchant)}</h2>
+  <div class="meta">${esc(c.category)} · sold out ${esc(c.soldOut)}${c.cap?` · cap ${c.cap}`:''}</div>
+  <div class="head">${esc(c.headline)}</div><div>${esc(c.why)}</div>
+  ${c.action==='call'?`<div class="money">Net value ${gbp(c.value.mid)} (range ${gbp(c.value.low)} to ${gbp(c.value.high)}), after rep time and refund risk</div>`:''}
+  ${c.quote?`<blockquote>“${esc(c.quote)}” <small>(merchant's reply)</small></blockquote>`:''}
+  <details><summary>Mark this merchant</summary>
+   <textarea placeholder="Why? (required)"></textarea>
+   <div class="row"><button class="ok" data-v="agree">Advice is right</button><button class="no" data-v="disagree">Advice is wrong</button></div></details></article>`).join('');
+}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;return render()}
+  const b=e.target.closest('[data-v]');if(!b)return;
+  const art=b.closest('article'),reason=art.querySelector('textarea').value.trim();
+  if(!reason){art.querySelector('textarea').focus();return}
+  const c=cards.find(x=>x.taskId===art.dataset.id);
+  const r=await fetch('/api/mark'+q,{method:'POST',body:JSON.stringify({taskId:c.taskId,merchantId:c.merchantId,verdict:b.dataset.v,reason})});
+  art.querySelector('details').innerHTML=r.ok?'<div class="done">Saved. Thanks.</div>':'<div>Could not save, try again.</div>';
+});
+fetch('/api/today'+q).then(r=>r.json()).then(d=>{cards=d;render()});
+</script></body></html>

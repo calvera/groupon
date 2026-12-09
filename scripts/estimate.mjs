@@ -47,11 +47,15 @@ for (const s of ['A', 'B', 'C', 'D']) {
   rf[s] = Math.max(0, avg(x.filter((r) => r.newCap / r.cap >= 1.5).map(d)) - avg(x.filter((r) => r.newCap / r.cap < 1.5).map(d)));
 }
 const called = rows.filter((r) => r.called);
-const pBigRaise = called.filter((r) => r.outcome === 'raised' && r.newCap / r.cap >= 1.5).length / called.length;
+const pBigRaise = Object.fromEntries(['A', 'B', 'C', 'D'].map((b) => {
+  const c = called.filter((r) => r.sizeBand === b);
+  return [b, +(c.filter((r) => r.outcome === 'raised' && r.newCap / r.cap >= 1.5).length / c.length).toFixed(3)];
+}));
 console.log({ excessRefunds: rf, pBigRaise });
 
 writeFileSync('out/params.json', JSON.stringify({
   upliftRate: +(all / meanPg).toFixed(4), upliftRateRange90: [lo / meanPg, hi / meanPg].map((x) => +x.toFixed(4)),
-  upliftRateFebCheck: +(febU / meanPg).toFixed(4), pBigRaise: +pBigRaise.toFixed(3),
+  upliftRateFebCheck: +(febU / meanPg).toFixed(4),
+  upliftRateLow: +(febU / meanPg).toFixed(4), upliftRateHigh: +(hi / meanPg).toFixed(4), pBigRaise,
   excessRefunds: Object.fromEntries(Object.entries(rf).map(([k, v]) => [k, Math.round(v)])), minutes: 12, costPerMinute: 0.45,
 }, null, 1));
