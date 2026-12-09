@@ -32,7 +32,7 @@ Switch `suppress_soldout_tasks` off **in the file where it was switched on**. `r
 
 - **Priya's memo is right about the raw gap and wrong about the cause.** Called sold-outs earn £33 GP in the next 30 days, uncalled £18. Reps call the big merchants. Adjusted for the merchant's prior GP, a call attempt adds about **£10** (90% range £9.40 to £10.95). Finer adjustment (by category, size, rep, month, more bins) gives £9.60 to £10.20, so we use £8.60 to £10.95 as the range. Unmeasured selection could still push the true value lower; only the holdout settles it.
 - **Calls on auto-replenished deals add nothing.** Weekly, fortnightly and monthly schedules: adjusted uplift +£0.90, +£0.70, +£0.70 (each range spans £0: −£0.90 to +£2.20). 96% restock anyway. About 21% of sold-outs are on a live schedule.
-- **Small merchants don't pay for the call.** Uplift is about 4% of prior monthly GP, a call costs 12 minutes. Break-even is about £140 a month of GP for size C and D, £170 for B and £535 for A (refund risk is heavy there). On today's list 15 of 36 tasks fall below it.
+- **Small merchants don't pay for the call.** Uplift is about 4% of prior monthly GP, a call costs 12 minutes. Break-even is about £140 a month of GP for size C and D, £160 for B and £440 for A (refund risk is heavy there). On today's list 15 of 36 tasks fall below it.
 - **The effect comes from conversations, not attempts.** A call that gets no answer looks like no call.
 - **Big raises cause refunds.** Raising a cap by 1.5x or more is followed by about £223 extra refunds for size-A merchants, £19 for B, about nothing for C and D. About 6% of calls end in such a raise.
 
@@ -77,7 +77,7 @@ Reproduced exactly (`scripts/replicate_memo.mjs`, feedback in `docs/memo-review.
 ## Assumptions that move the answer
 
 1. **Rep cost £0.45 a minute (about £27 an hour loaded).** My guess. Priya or Finance should replace it. It sets the "don't bother" line and the £ range.
-2. **Refunds count in full on top of GP.** Priya confirms the 30-day GP is net of refunds landing inside that window; later refunds are only in `merchant_months.csv`. Our refund-risk charge uses merchant-level refunds before and after a big raise, which overlaps the window a little. By the refund log, the within-30-days part of the size-A excess is about £50 of £223 (B about £1, C and D nothing), so the charge is overstated by at most that. It would move the size-A break-even from about £535 to about £440 a month of GP; B, C and D barely move. Not changed in the model. What a refund really costs us (full value or only the GP we kept) is open, asked of Dan or Greg's team.
+2. **Refunds are charged at face value on top of the 30-day GP, less the part already inside it.** Priya confirms `gp_30d_after_gbp` is net of refunds landing inside its 30 days; later ones show in `merchant_months.csv`, where the refund risk is measured. That measure overlaps the window a little, so `scripts/estimate.mjs` now subtracts the within-30-day part taken from `refunds.csv`: size A £223 → £172, B £19 → £17, C and D unchanged. The log and the monthly table may not reconcile exactly, so treat £172 as an estimate. What a refund really costs us (full value or only the GP we kept) is open, asked of Dan or Greg's team. `chargeRefundRisk: false` in `src/value.js` shows the effect of dropping it.
 3. **Uplift is proportional to prior GP.** Checked by decile, not proved.
 4. **Rep time freed is spent on other tasks.** There is a backlog today (16 of 36 tasks carried over), so plausible, not measured.
 
