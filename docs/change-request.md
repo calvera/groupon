@@ -1,6 +1,6 @@
 # Change request: stop sold-out tasks for auto-replenished deals
 
-**Service:** routing 2.15.0 → 2.16.0 · **Owner:** Merchant Ops (Hana) · **Requested by:** Dan Okafor · **Needs:** Hana's review of the diff first; Greg's OK in writing in chat; Wednesday 15:00 change review. The peak freeze starts Monday and runs to 7 Jan, so the inert code needs today's review or Friday's last check, and the switch is a separate config change after the freeze (earliest review Wed 13 Jan 2027)
+**Service:** routing 2.15.0 → 2.16.0 · **Owner:** Merchant Ops (Hana) · **Requested by:** Dan Okafor · **Review:** Hana read the diff on 9 Dec at 09:55: "small, off by default, golden test for switch off, promised callbacks kept, stale file fails safe. good." **Still needs:** Greg's OK in writing in chat; Wednesday 15:00 change review. The peak freeze starts Monday and runs to 7 Jan, so the inert code needs today's review or Friday's last check, and the switch is a separate config change after the freeze (earliest review Wed 13 Jan 2027)
 
 ## What changes
 - `routing/plan.py` and `routing/suppressions.py` read `input/suppressions.csv` when `suppress_soldout_tasks` is `true` and drop those sold-out tasks. The switch ships **off**; with it off, output is byte-identical to 2.15.0 (golden-file test).
