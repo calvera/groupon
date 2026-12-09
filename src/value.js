@@ -19,7 +19,7 @@ export const DEFAULT_PARAMS = {
   minutes: 12, // routing.json minutes_per_task
   costPerMinute: 0.45, // ASSUMPTION (~£27/h loaded): confirm with Priya
   pBigRaise: { A: 0.071, B: 0.066, C: 0.065, D: 0.071 }, // share of calls ending in a raise above 1.5x the cap, by size band (estimated)
-  excessRefunds: { A: 223, B: 19, C: 1, D: 0 }, // £ extra refunds after a big raise (estimated)
+  excessRefunds: { A: 172, B: 17, C: 1, D: 0 }, // £ extra refunds after a big raise (estimated)
 };
 
 export function callValue(s, p = DEFAULT_PARAMS) {
