@@ -23,7 +23,7 @@ export function recommend(s, p = DEFAULT_PARAMS) {
   if (themes.includes('self_served_raise_done')) return out('other', 'Check first: merchant says they raised it themselves', 'They say they already raised it. Look at the live cap first; if it is up, there is nothing to ask.');
   if (themes.includes('unreachable_try_later')) return out('other', 'Try later: merchant is away', 'Their reply says they are away or out of office. Call when they are back.');
   if (themes.includes('new_or_changed_deal')) return out('call', 'Call: merchant wants to change the deal', 'They asked to change or relaunch the deal. This is a conversation, not a cap bump; these calls paid best.');
-  if (v.net <= 0) return out('skip', "Don't bother: too small to pay for the call", `Expected gain ${gbp(v.upliftGp)} against ${gbp(v.repCost)} of rep time${v.refundRisk ? ` and ${gbp(v.refundRisk)} refund risk` : ''}.`);
-  const risk = v.refundRisk >= 5 ? ` Keep any raise under 1.5x the cap: bigger raises on large merchants led to refunds.` : '';
+  if (v.net <= 0) return out('skip', "Don't bother: too small to pay for the call", `Expected gain ${gbp(v.upliftGp)} against ${gbp(v.repCost)} of rep time${v.refundRisk >= 1 ? ` and ${gbp(v.refundRisk)} of expected refunds` : ''}.`);
+  const risk = v.refundRisk >= 5 ? ` Keep any raise under 1.5x the cap: bigger raises on large merchants led to about ${gbp(v.refundRisk)} of refunds a call.` : '';
   return out('call', `Call: worth about ${gbp(value.mid)}`, `Expected gain ${gbp(v.upliftGp)} minus ${gbp(v.repCost)} rep time minus ${gbp(v.refundRisk)} refund risk.${risk}`);
 }

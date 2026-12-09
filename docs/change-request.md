@@ -1,6 +1,6 @@
 # Change request: stop sold-out tasks for auto-replenished deals
 
-**Service:** routing 2.15.0 → 2.16.0 · **Owner:** Merchant Ops (Hana) · **Requested by:** Dan Okafor · **Needs:** Wednesday change review, after the freeze (ends 7 Jan; earliest review Wed 13 Jan 2027)
+**Service:** routing 2.15.0 → 2.16.0 · **Owner:** Merchant Ops (Hana) · **Requested by:** Dan Okafor · **Needs:** Hana's review of the diff first; Greg's OK in writing in chat; Wednesday 15:00 change review. The peak freeze starts Monday and runs to 7 Jan, so the inert code needs today's review or Friday's last check, and the switch is a separate config change after the freeze (earliest review Wed 13 Jan 2027)
 
 ## What changes
 - `routing/plan.py` and `routing/suppressions.py` read `input/suppressions.csv` when `suppress_soldout_tasks` is `true` and drop those sold-out tasks. The switch ships **off**; with it off, output is byte-identical to 2.15.0 (golden-file test).
@@ -23,6 +23,10 @@ About 21% of sold-out tasks are on deals that refill on a schedule. In about 7,0
 ## Tested
 23 Python tests (12 new): switch off identical to today, switch on drops the deal, merchant-wide rows, promised callbacks kept, stale and missing file, do-not-contact intact, override precedence. **Not tested against the sandbox**: it was not provided. Needs a run there before the review.
 
+## Two steps, so the switch flip is config only
+1. **Code, switch off.** Output is byte-identical to 2.15.0 (golden test), so this step changes nothing for reps. Before the freeze, if Greg agrees.
+2. **Switch on**, after 7 Jan, only with Greg's written OK. Hana flips it and logs show who did.
+
 ## Rollback
 Set `suppress_soldout_tasks` to `false` where it is set. No hot reload: it applies at the next overnight run, so flip it before the evening run. Nothing else to undo; the file is ignored when the switch is off.
 
@@ -37,5 +41,5 @@ Real number: `node scripts/holdout_readout.mjs <go-live date>`. First firm read 
 
 ## Open questions
 - **Greg: who generates `suppressions.csv` each night?** Hana confirms nobody owns a job today, so this change does nothing until someone does. Ours is a reference generator only.
-- Greg: do schedules reliably fire? Can any of this run during the freeze?
+- Greg: do schedules reliably fire? Can the inert code go in at today's 15:00 review or Friday's check?
 - Hana: the `env_overrides.json` priors (0.46 vs 0.43) are the only thing in that file and are left untouched. They are a config change that needs Greg's review, so we did not change them. Ranking order depends only on called minus left-alone times value, so priors affect displayed GP, not the order.

@@ -12,6 +12,10 @@ test('net = uplift - rep time - refund risk', () => {
   assert.equal(v.net, 5);
 });
 
+test('chargeRefundRisk off leaves refund risk reported but not deducted', () => {
+  assert.equal(callValue({ priorMonthlyGp: 400, sizeBand: 'A' }, { ...P, chargeRefundRisk: false }).net, 15);
+});
+
 test('auto-replenished deal has no uplift, so a call loses the rep time', () => {
   const v = callValue({ priorMonthlyGp: 5000, sizeBand: 'B', autoReplenish: true }, P);
   assert.equal(v.upliftGp, 0);

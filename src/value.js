@@ -5,11 +5,16 @@
  *   upliftGp   = upliftRate * priorMonthlyGp          (0 if the deal auto-replenishes)
  *   repCost    = minutes * costPerMinute
  *   refundRisk = pBigRaise[sizeBand] * excessRefunds[sizeBand]  (refunds after a raise above 1.5x cap)
+ *
+ * gp_30d_after_gbp is net of refunds only inside its 30 days; later refunds show in merchant_months
+ * (data pack README). refundRisk is measured from those later months, so it is not already inside upliftGp.
+ * It is charged at the refund's face value (conservative). Set chargeRefundRisk false to see the effect.
  */
 export const DEFAULT_PARAMS = {
   upliftRate: 0.040, // £ GP per £ of prior monthly GP, per call attempt (estimated, see scripts/estimate.mjs)
   upliftRateLow: 0.034, // lower end of the finer adjustment (decile x category x size)
   upliftRateHigh: 0.043, // top of the 90% bootstrap range
+  chargeRefundRisk: true, // refunds that arrive after the 30-day window are not in the uplift
   maxFailedAttempts: 3, // routing.json
   minutes: 12, // routing.json minutes_per_task
   costPerMinute: 0.45, // ASSUMPTION (~£27/h loaded): confirm with Priya
@@ -21,7 +26,7 @@ export function callValue(s, p = DEFAULT_PARAMS) {
   const upliftGp = s.autoReplenish ? 0 : p.upliftRate * s.priorMonthlyGp;
   const repCost = p.minutes * p.costPerMinute;
   const refundRisk = (p.pBigRaise[s.sizeBand] ?? 0) * (p.excessRefunds[s.sizeBand] ?? 0);
-  return { upliftGp, repCost, refundRisk, net: upliftGp - repCost - refundRisk };
+  return { upliftGp, repCost, refundRisk, net: upliftGp - repCost - (p.chargeRefundRisk ? refundRisk : 0) };
 }
 
 /** Round to whole £ for display; a call is worth it only if net is clearly positive. */

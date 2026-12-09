@@ -53,6 +53,10 @@ What the notes told us:
 
 **Not done: the check against a rep who knows these merchants.** `out/rep_check.csv` is ready for one. Until someone fills it in, treat the advice as unvalidated by a human.
 
+## Priya's memo
+
+Reproduced exactly (`scripts/replicate_memo.mjs`, feedback in `docs/memo-review.md`). Her £11 is right as an average over merchants reps already call. It does not carry to "call more": 25% of her left-alone group is on auto-replenish (about £1 a call), the next calls go to smaller merchants, and rep time is not subtracted. Calling every sold-out not yet reached and off schedule is worth about £22k a year net in my model (£82k if refunds are ignored, £146k as a gross ceiling), against the memo's £343k.
+
 ## A data problem we found
 
 1,430 activities with subject "Deal Alert sent" are logged as type `call`. They are automated alerts, not rep calls. Our first estimate counted them as calls, which also made February 2026 look like a campaign month and gave a false low estimate of £5. They are now excluded (`src/dataset.js`). Worth fixing at source and telling Hana.
@@ -69,7 +73,7 @@ What the notes told us:
 ## Assumptions that move the answer
 
 1. **Rep cost £0.45 a minute (about £27 an hour loaded).** My guess. Priya or Finance should replace it. It sets the "don't bother" line and the £ range.
-2. **Refunds count in full on top of GP.** It could not be settled from the data whether `gp_gbp` is already net of refunds. If it is, refund risk is double-counted and more size-A merchants become calls.
+2. **Refunds count in full on top of the 30-day GP.** `gp_30d_after_gbp` nets refunds only inside its 30 days; later ones show in `merchant_months`, which is where the refund risk is measured. A refund is charged at face value, which is conservative. Switch off with `chargeRefundRisk: false` in `src/value.js` to see the effect.
 3. **Uplift is proportional to prior GP.** Checked by decile, not proved.
 4. **Rep time freed is spent on other tasks.** There is a backlog today (16 of 36 tasks carried over), so plausible, not measured.
 
@@ -80,6 +84,7 @@ What the notes told us:
 - It can't tell a merchant who will restock by themselves from one who won't, except through the schedule table.
 - The rep tool runs from a file: today's list is the sample file in `routing/input`, and replies and schedules are as of 27 Oct 2026. It is not connected to live data.
 - Marks are stored but do not feed back into the advice.
+- The sandbox was not used: no key was available to me, and its routing switch needs Greg's written OK even there. Not hosted either.
 - The tool is not hosted. It runs locally behind a token. Hosting it needs a decision on where merchant names may live.
 - The suppression generator is Node. Production may want the same file produced by whatever Ops already run; the CSV format is the contract.
 
