@@ -8,8 +8,7 @@ import { DEFAULT_PARAMS } from './value.js';
 const ORDER = { call: 0, other: 1, skip: 2 };
 
 /** Cards for today's sold-outs (routing input file), each with an action, reason, £ range and merchant quote. */
-export function buildCards(file = 'routing/input/todays_soldouts.csv') {
-  const today = readCsv(file);
+export function buildCards(today = readCsv('routing/input/todays_soldouts.csv')) {
   const rows = buildDataset();
   const byKey = new Map(rows.map((r) => [r.dealId + '|' + r.date, r]));
   const replies = replyBySoldOut(rows, loadReplyLabels());
