@@ -24,6 +24,8 @@ textarea{width:100%;min-height:60px;font:inherit;padding:8px;border:1px solid #c
 <script>
 const K=new URLSearchParams(location.search).get('k'),q=K?'?k='+encodeURIComponent(K):'';
 let cards=[],tab='all';const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ICON={auto_topup_in_place:'\u{1F504}',self_served_raise_done:'\u2705',willing_to_raise:'\u{1F44D}',capacity_limited:'\u{1F6A7}',declined_no_reason:'\u{1F645}',unreachable_try_later:'\u{1F4F5}',alert_fatigue_opt_out:'\u{1F515}',link_or_trust_confusion:'\u2753',new_or_changed_deal:'\u{1F195}',oversold_no_availability:'\u{1F4C5}',service_or_terms_complaint:'\u26A0\uFE0F',buyer_remorse_refund:'\u{1F4B8}'};
+const flagLabel=t=>`${ICON[t]??'\u{1F3F7}\uFE0F'} ${t.replaceAll('_',' ')}`;
 const gbp=x=>(x<0?'-':'')+'£'+Math.abs(Math.round(x));
 function render(){
   const n=a=>cards.filter(c=>c.action===a).length;
@@ -34,6 +36,7 @@ function render(){
   <div class="meta">${esc(c.category)} · sold out ${esc(c.soldOut)}${c.cap?` · cap ${c.cap}`:''}</div>
   <div class="head">${esc(c.headline)}</div><div>${esc(c.why)}</div>
   ${c.action==='call'?`<div class="money">Net value ${gbp(c.value.mid)} (range ${gbp(c.value.low)} to ${gbp(c.value.high)}), after rep time and refund risk</div>`:''}
+  ${(c.flags||[]).map(f=>`<blockquote class="flag"><b>${esc(flagLabel(f.theme))}</b> “${esc(f.quote)}” <small>(${esc(f.source)}, ${esc(f.date.slice(0,10))})</small></blockquote>`).join('')}
   ${c.quote?`<blockquote>“${esc(c.quote)}” <small>(merchant's reply)</small></blockquote>`:''}
   <details><summary>Mark this merchant</summary>
    <textarea placeholder="Why? (required)"></textarea>

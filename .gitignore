@@ -3,3 +3,7 @@ data/
 out/marks.jsonl
 .env
 __pycache__
+out/label_cache.json
+out/labels_*.json
+out/flagged_*.json
+out/merchant_flags.json
