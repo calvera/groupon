@@ -1,0 +1,2315 @@
+{
+ "themes": [
+  {
+   "name": "auto_topup_in_place",
+   "definition": "Merchant already has an automatic cap top-up, so the sold-out alert needs no action.",
+   "call_implication": "skip_call",
+   "n_items_A": 18,
+   "n_items_B": 7,
+   "quotes": [
+    {
+     "id": "DAR-001797",
+     "quote": "Auto top-up is on."
+    },
+    {
+     "id": "DAR-000531",
+     "quote": "As we're already on the automatic monthly top-up, no action is required on our side."
+    },
+    {
+     "id": "DAR-001198",
+     "quote": "the automatic top-up runs every Thursday and takes us up to 25 again"
+    },
+    {
+     "id": "N-005304",
+     "quote": "Cap refills on schedule"
+    },
+    {
+     "id": "N-013192",
+     "quote": "the top-up schedule had already handled it"
+    }
+   ],
+   "cues": [
+    "auto(matic)?[- ]?top[- ]?up",
+    "tops? (itself )?up",
+    "refill(s|ed)?( itself| on schedule)?",
+    "replenish",
+    "no action (is )?(required|needed)",
+    "topup does it"
+   ]
+  },
+  {
+   "name": "self_served_raise_done",
+   "definition": "Merchant says they already raised or topped up the cap themselves via the link.",
+   "call_implication": "skip_call",
+   "n_items_A": 14,
+   "n_items_B": 6,
+   "quotes": [
+    {
+     "id": "DAR-002307",
+     "quote": "I have clicked through and increased it"
+    },
+    {
+     "id": "DAR-000037",
+     "quote": "Done it, link clicked."
+    },
+    {
+     "id": "DAR-000664",
+     "quote": "I've topped it up myself using the link so no need to chase."
+    },
+    {
+     "id": "DAR-002592",
+     "quote": "done! 20"
+    },
+    {
+     "id": "DAR-001948",
+     "quote": "Done and dusted, link clicked."
+    }
+   ],
+   "cues": [
+    "link clicked",
+    "clicked (through|the (link|button)|yes)",
+    "done it",
+    "topped it up myself",
+    "did the link",
+    "link done"
+   ]
+  },
+  {
+   "name": "willing_to_raise",
+   "definition": "Merchant agrees to or asks for a higher cap or top-up (reply request or rep note recording a raise).",
+   "call_implication": "call_now",
+   "n_items_A": 100,
+   "n_items_B": 72,
+   "quotes": [
+    {
+     "id": "DAR-000817",
+     "quote": "Yes top up. Thank you."
+    },
+    {
+     "id": "DAR-001685",
+     "quote": "Lift it to 45 please."
+    },
+    {
+     "id": "DAR-000842",
+     "quote": "please increase the limit on our voucher to 20"
+    },
+    {
+     "id": "DAR-002822",
+     "quote": "yes pls rasie it to 15"
+    },
+    {
+     "id": "N-011480",
+     "quote": "bumped cap up to 12"
+    }
+   ],
+   "cues": [
+    "yes,? (please )?top ?up",
+    "(raise|lift|increase|bump|double) it",
+    "make it \\d+",
+    "go on then",
+    "cap (now|to|up to|raised|goes) \\d+",
+    "more please"
+   ]
+  },
+  {
+   "name": "capacity_limited",
+   "definition": "Merchant keeps the cap low because of staff, rooms, diary or past long waits/complaints.",
+   "call_implication": "skip_call",
+   "n_items_A": 22,
+   "n_items_B": 15,
+   "quotes": [
+    {
+     "id": "DAR-001358",
+     "quote": "we just can't fit anyone else in"
+    },
+    {
+     "id": "DAR-000118",
+     "quote": "we only have 2 chairs"
+    },
+    {
+     "id": "DAR-000120",
+     "quote": "last time the waits were awful and we got complaints"
+    },
+    {
+     "id": "DAR-001678",
+     "quote": "Dont raise it we cant cope."
+    },
+    {
+     "id": "N-002576",
+     "quote": "With just her capacity is tight"
+    }
+   ],
+   "cues": [
+    "can'?t fit",
+    "can'?t cope",
+    "waits? (were|was) (awful|ridiculous)",
+    "booked solid",
+    "not (raising|lifting)",
+    "leav(e|ing) (it|the cap)",
+    "swamped",
+    "fully booked until"
+   ]
+  },
+  {
+   "name": "declined_no_reason",
+   "definition": "Plain polite refusal of the raise with no stated reason.",
+   "call_implication": "skip_call",
+   "n_items_A": 6,
+   "n_items_B": 3,
+   "quotes": [
+    {
+     "id": "DAR-000412",
+     "quote": "no thanks"
+    },
+    {
+     "id": "DAR-000392",
+     "quote": "Ta but no."
+    },
+    {
+     "id": "DAR-000563",
+     "quote": "Nope, leaving it."
+    },
+    {
+     "id": "DAR-001909",
+     "quote": "Cheers but no, we're good."
+    },
+    {
+     "id": "DAR-001972",
+     "quote": "we'll give it a miss for now thanks, no need to call"
+    }
+   ],
+   "cues": [
+    "no thanks",
+    "\\bbut no\\b",
+    "leaving it",
+    "give it a miss",
+    "leave things as they are",
+    "no need to call"
+   ]
+  },
+  {
+   "name": "unreachable_try_later",
+   "definition": "Out-of-office auto-reply, voicemail or no answer; merchant not reachable now.",
+   "call_implication": "call_later",
+   "n_items_A": 30,
+   "n_items_B": 22,
+   "quotes": [
+    {
+     "id": "DAR-002286",
+     "quote": "Out of office. Back Saturday."
+    },
+    {
+     "id": "DAR-000032",
+     "quote": "please contact Liam if its urgent"
+    },
+    {
+     "id": "N-002912",
+     "quote": "after 2 no answer. vm."
+    },
+    {
+     "id": "N-006261",
+     "quote": "went to voicemail"
+    },
+    {
+     "id": "DAR-001096",
+     "quote": "this is an auto reply im off until Wednesday"
+    }
+   ],
+   "cues": [
+    "out of (the )?office",
+    "auto(matic)? reply",
+    "back (on )?(mon|tues|wednes|thurs|fri|satur|sun)day",
+    "on (holiday|leave)",
+    "away (from|until)",
+    "voicemail|\\bvm\\b",
+    "no answer"
+   ]
+  },
+  {
+   "name": "alert_fatigue_opt_out",
+   "definition": "Merchant is annoyed by the sold-out alerts and wants them stopped.",
+   "call_implication": "skip_call",
+   "n_items_A": 13,
+   "n_items_B": 10,
+   "quotes": [
+    {
+     "id": "DAR-002079",
+     "quote": "Enough now please."
+    },
+    {
+     "id": "DAR-001769",
+     "quote": "we don't need an email each time to tell us"
+    },
+    {
+     "id": "DAR-002496",
+     "quote": "all these sold out emails go straight in my junk now"
+    },
+    {
+     "id": "DAR-000760",
+     "quote": "Kindly take us off."
+    },
+    {
+     "id": "DAR-000719",
+     "quote": "Pls remove me from these alerts we know its sold out"
+    }
+   ],
+   "cues": [
+    "take (us|me) off",
+    "remove (me|us)",
+    "stop (sending|the (emails|alerts)|telling)",
+    "(we|i) know (it'?s|its) sold out",
+    "don'?t need an email",
+    "unsubscribe"
+   ]
+  },
+  {
+   "name": "link_or_trust_confusion",
+   "definition": "Merchant distrusts, cannot use or does not understand the sold-out email or one-click link and needs human help.",
+   "call_implication": "call_now",
+   "n_items_A": 13,
+   "n_items_B": 7,
+   "quotes": [
+    {
+     "id": "DAR-002397",
+     "quote": "my wife says this is a scam so I havent clicked it"
+    },
+    {
+     "id": "DAR-000378",
+     "quote": "It's unclear from the email and the link just spins."
+    },
+    {
+     "id": "DAR-001490",
+     "quote": "clicked it and got a blank screen then it logged me out"
+    },
+    {
+     "id": "DAR-001014",
+     "quote": "I do not understand what 'raising the cap' means"
+    },
+    {
+     "id": "DAR-001010",
+     "quote": "it wants a password i dont remember"
+    }
+   ],
+   "cues": [
+    "scam|phishing|dodgy",
+    "link (just )?(spins|won.t (load|open)|doesn.t work)",
+    "password",
+    "(do not|don'?t) understand",
+    "what am i (supposed|meant) to do",
+    "which deal",
+    "can.?t get the link"
+   ]
+  },
+  {
+   "name": "new_or_changed_deal",
+   "definition": "Merchant wants to change, reprice, extend or replace the deal or launch a new one; a conversation, not just a cap bump.",
+   "call_implication": "call_now",
+   "n_items_A": 34,
+   "n_items_B": 33,
+   "quotes": [
+    {
+     "id": "DAR-000467",
+     "quote": "Phone me. Deal needs altering before you put more on."
+    },
+    {
+     "id": "DAR-002043",
+     "quote": "wanting to talk about adding a minimum spend to the deal"
+    },
+    {
+     "id": "DAR-000172",
+     "quote": "We'd like to chat about a different offer for the next batch, maybe a couples version"
+    },
+    {
+     "id": "N-008253",
+     "quote": "wants to tweak the wording on the dumpling feast before we do anything else"
+    },
+    {
+     "id": "N-014227",
+     "quote": "New deal agreed, a bigger facial offer at £45 for two"
+    }
+   ],
+   "cues": [
+    "new deal",
+    "different offer",
+    "(change|alter|tweak|swap)\\w* (the )?(price|deal|wording|expiry|it for)",
+    "couples version",
+    "(ring|phone|call) me",
+    "minimum spend",
+    "wrong price"
+   ]
+  },
+  {
+   "name": "oversold_no_availability",
+   "definition": "Customers could not book or use vouchers (no slots, long waits, expiry) so the cap was too high; restocking risks more refunds and bad reviews.",
+   "call_implication": "call_with_care",
+   "n_items_A": 30,
+   "n_items_B": 25,
+   "quotes": [
+    {
+     "id": "RV-004053",
+     "quote": "Everyone I know with one has had the same story, no availability."
+    },
+    {
+     "id": "RV-004268",
+     "quote": "nothing availble till January"
+    },
+    {
+     "id": "RF-003217",
+     "quote": "Nothing before the voucher expired so I'd like my money back thanks"
+    },
+    {
+     "id": "RF-002077",
+     "quote": "no capacity, voucher gone by the time a slot opened"
+    },
+    {
+     "id": "RV-006180",
+     "quote": "Hope they sort their capacity out."
+    }
+   ],
+   "cues": [
+    "no availability",
+    "nothing (available|availble|for weeks)",
+    "voucher (ran out|expired|ended)",
+    "ran out before",
+    "too many (voucher)?s?",
+    "fully booked",
+    "no capacity",
+    "(\\d|weeks?) .{0,20}(wait|slot)",
+    "sold far more"
+   ]
+  },
+  {
+   "name": "service_or_terms_complaint",
+   "definition": "Substantive complaint about merchant delivery or undisclosed terms (dirty, rushed, short-changed, double-booked, hidden fees).",
+   "call_implication": "call_with_care",
+   "n_items_A": 30,
+   "n_items_B": 20,
+   "quotes": [
+    {
+     "id": "RV-000260",
+     "quote": "Hair in the sink, sticky floor, and the towel smelt of mildew."
+    },
+    {
+     "id": "RV-007674",
+     "quote": "by the time I'd paid for the 'compulsory' add-ons it was more than the normal price"
+    },
+    {
+     "id": "RV-006996",
+     "quote": "our set menu for two was cut short by twenty minutes because 'another group was waiting'"
+    },
+    {
+     "id": "RF-000737",
+     "quote": "TOLD 3 COURSES GOT 2."
+    },
+    {
+     "id": "RF-003932",
+     "quote": "Therapist Courtney on phone during massage per cust."
+    }
+   ],
+   "cues": [
+    "cut short",
+    "dirty|smelt|damp",
+    "booking fee|hidden fee|extras",
+    "double-?book",
+    "nothing like the description",
+    "no refund",
+    "rushed|hurried",
+    "on (her |his )?phone"
+   ]
+  },
+  {
+   "name": "buyer_remorse_refund",
+   "definition": "Refund unrelated to the merchant: mistake, duplicate, changed mind, gift, moving, cooling-off.",
+   "call_implication": "irrelevant",
+   "n_items_A": 37,
+   "n_items_B": 26,
+   "quotes": [
+    {
+     "id": "RF-003486",
+     "quote": "changed my mind sorry, can i have my money back please"
+    },
+    {
+     "id": "RF-001309",
+     "quote": "sorry bought this by mistake x"
+    },
+    {
+     "id": "RF-002722",
+     "quote": "Present for my nan but she says its not her thing"
+    },
+    {
+     "id": "RF-003899",
+     "quote": "Refund within cooling off period, no issue with merchant"
+    },
+    {
+     "id": "RF-000786",
+     "quote": "Leaving the area in 5 weeks for work"
+    }
+   ],
+   "cues": [
+    "changed (my|our) mind",
+    "by mistake|in error|bought it twice|twice",
+    "cooling[- ]?off",
+    "moving (away|abroad|in)|moved to",
+    "\\bgift\\b|present for"
+   ]
+  }
+ ],
+ "labels_A": {
+  "DAR-002507": [
+   "willing_to_raise"
+  ],
+  "DAR-000389": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-000719": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-001758": [
+   "self_served_raise_done"
+  ],
+  "DAR-002307": [
+   "self_served_raise_done"
+  ],
+  "DAR-001524": [
+   "willing_to_raise"
+  ],
+  "DAR-000164": [
+   "unreachable_try_later"
+  ],
+  "DAR-000954": [
+   "unreachable_try_later"
+  ],
+  "DAR-002814": [
+   "unreachable_try_later"
+  ],
+  "DAR-002397": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-002534": [
+   "willing_to_raise"
+  ],
+  "DAR-000118": [
+   "capacity_limited"
+  ],
+  "DAR-002286": [
+   "unreachable_try_later"
+  ],
+  "DAR-000358": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-002759": [
+   "auto_topup_in_place"
+  ],
+  "DAR-002173": [
+   "unreachable_try_later"
+  ],
+  "DAR-001685": [
+   "willing_to_raise"
+  ],
+  "DAR-002592": [
+   "self_served_raise_done"
+  ],
+  "DAR-001397": [
+   "self_served_raise_done"
+  ],
+  "DAR-001218": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-000772": [
+   "new_or_changed_deal"
+  ],
+  "DAR-002306": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-000172": [
+   "new_or_changed_deal"
+  ],
+  "DAR-002706": [
+   "unreachable_try_later"
+  ],
+  "DAR-002098": [
+   "willing_to_raise"
+  ],
+  "DAR-001386": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-000032": [
+   "unreachable_try_later"
+  ],
+  "DAR-002557": [
+   "self_served_raise_done"
+  ],
+  "DAR-000234": [
+   "unreachable_try_later"
+  ],
+  "DAR-002079": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-002696": [
+   "willing_to_raise"
+  ],
+  "DAR-000817": [
+   "willing_to_raise"
+  ],
+  "DAR-002149": [
+   "capacity_limited",
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-001531": [
+   "auto_topup_in_place"
+  ],
+  "DAR-001188": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-002756": [
+   "willing_to_raise",
+   "capacity_limited"
+  ],
+  "DAR-001198": [
+   "auto_topup_in_place"
+  ],
+  "DAR-001909": [
+   "declined_no_reason"
+  ],
+  "DAR-002697": [
+   "willing_to_raise"
+  ],
+  "DAR-002496": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-000563": [
+   "declined_no_reason"
+  ],
+  "DAR-001764": [
+   "self_served_raise_done"
+  ],
+  "DAR-000717": [
+   "unreachable_try_later"
+  ],
+  "DAR-001266": [
+   "unreachable_try_later"
+  ],
+  "DAR-001017": [
+   "willing_to_raise"
+  ],
+  "DAR-000914": [
+   "unreachable_try_later"
+  ],
+  "DAR-001096": [
+   "unreachable_try_later"
+  ],
+  "DAR-002237": [
+   "auto_topup_in_place"
+  ],
+  "DAR-001358": [
+   "capacity_limited"
+  ],
+  "DAR-000177": [
+   "auto_topup_in_place"
+  ],
+  "DAR-001014": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-000378": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-001797": [
+   "auto_topup_in_place"
+  ],
+  "DAR-001678": [
+   "capacity_limited"
+  ],
+  "DAR-000531": [
+   "auto_topup_in_place"
+  ],
+  "DAR-002726": [
+   "new_or_changed_deal"
+  ],
+  "DAR-002648": [
+   "auto_topup_in_place",
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-000037": [
+   "self_served_raise_done"
+  ],
+  "DAR-001972": [
+   "declined_no_reason"
+  ],
+  "DAR-000002": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-002678": [
+   "unreachable_try_later"
+  ],
+  "DAR-000392": [
+   "declined_no_reason"
+  ],
+  "DAR-000846": [
+   "self_served_raise_done"
+  ],
+  "DAR-001629": [
+   "willing_to_raise"
+  ],
+  "DAR-001772": [
+   "capacity_limited"
+  ],
+  "DAR-000664": [
+   "self_served_raise_done"
+  ],
+  "DAR-000854": [
+   "capacity_limited"
+  ],
+  "DAR-002649": [
+   "unreachable_try_later"
+  ],
+  "DAR-001024": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-000412": [
+   "declined_no_reason"
+  ],
+  "DAR-002029": [
+   "willing_to_raise"
+  ],
+  "DAR-001490": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-001751": [
+   "willing_to_raise"
+  ],
+  "DAR-000941": [
+   "willing_to_raise"
+  ],
+  "DAR-002323": [
+   "willing_to_raise"
+  ],
+  "DAR-001769": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-000001": [
+   "willing_to_raise"
+  ],
+  "DAR-000757": [
+   "auto_topup_in_place"
+  ],
+  "DAR-001628": [
+   "unreachable_try_later"
+  ],
+  "DAR-002687": [
+   "unreachable_try_later"
+  ],
+  "DAR-002340": [
+   "unreachable_try_later"
+  ],
+  "DAR-002510": [
+   "self_served_raise_done"
+  ],
+  "DAR-000120": [
+   "capacity_limited"
+  ],
+  "DAR-001084": [
+   "willing_to_raise",
+   "capacity_limited"
+  ],
+  "DAR-002477": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-002043": [
+   "new_or_changed_deal"
+  ],
+  "DAR-000760": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-000602": [
+   "unreachable_try_later"
+  ],
+  "DAR-000422": [
+   "capacity_limited"
+  ],
+  "DAR-000806": [
+   "capacity_limited"
+  ],
+  "DAR-000349": [
+   "unreachable_try_later"
+  ],
+  "DAR-000961": [
+   "new_or_changed_deal"
+  ],
+  "DAR-001010": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-002838": [
+   "capacity_limited"
+  ],
+  "DAR-000842": [
+   "willing_to_raise"
+  ],
+  "DAR-000506": [
+   "willing_to_raise"
+  ],
+  "DAR-000539": [
+   "capacity_limited"
+  ],
+  "DAR-001295": [
+   "unreachable_try_later"
+  ],
+  "DAR-001086": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-000519": [
+   "willing_to_raise"
+  ],
+  "DAR-002362": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-002657": [
+   "willing_to_raise"
+  ],
+  "DAR-002325": [
+   "self_served_raise_done"
+  ],
+  "DAR-000838": [
+   "unreachable_try_later"
+  ],
+  "DAR-002168": [
+   "willing_to_raise"
+  ],
+  "DAR-002096": [
+   "capacity_limited"
+  ],
+  "DAR-002570": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-000461": [
+   "unreachable_try_later"
+  ],
+  "DAR-000887": [
+   "self_served_raise_done"
+  ],
+  "DAR-002822": [
+   "willing_to_raise"
+  ],
+  "DAR-001223": [
+   "declined_no_reason"
+  ],
+  "DAR-000467": [
+   "new_or_changed_deal"
+  ],
+  "DAR-002669": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-002405": [
+   "self_served_raise_done"
+  ],
+  "DAR-001948": [
+   "self_served_raise_done"
+  ],
+  "DAR-002680": [
+   "unreachable_try_later"
+  ],
+  "DAR-000352": [
+   "willing_to_raise"
+  ],
+  "DAR-002546": [
+   "auto_topup_in_place"
+  ],
+  "DAR-001467": [
+   "auto_topup_in_place",
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-001146": [
+   "willing_to_raise"
+  ],
+  "N-013220": [
+   "willing_to_raise"
+  ],
+  "N-009729": [
+   "willing_to_raise"
+  ],
+  "N-008961": [
+   "new_or_changed_deal"
+  ],
+  "N-002704": [
+   "capacity_limited"
+  ],
+  "N-011480": [
+   "willing_to_raise"
+  ],
+  "N-010756": [
+   "willing_to_raise"
+  ],
+  "N-002576": [
+   "capacity_limited"
+  ],
+  "N-004454": [
+   "willing_to_raise"
+  ],
+  "N-011109": [
+   "willing_to_raise"
+  ],
+  "N-014038": [
+   "new_or_changed_deal"
+  ],
+  "N-009325": [
+   "willing_to_raise"
+  ],
+  "N-010549": [
+   "auto_topup_in_place"
+  ],
+  "N-006221": [
+   "new_or_changed_deal"
+  ],
+  "N-002912": [
+   "unreachable_try_later"
+  ],
+  "N-012986": [
+   "willing_to_raise"
+  ],
+  "N-010466": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-008253": [
+   "new_or_changed_deal"
+  ],
+  "N-004896": [
+   "auto_topup_in_place"
+  ],
+  "N-004661": [
+   "willing_to_raise"
+  ],
+  "N-003487": [
+   "willing_to_raise"
+  ],
+  "N-010980": [
+   "willing_to_raise"
+  ],
+  "N-008039": [
+   "new_or_changed_deal"
+  ],
+  "N-006261": [
+   "unreachable_try_later"
+  ],
+  "N-012912": [
+   "capacity_limited"
+  ],
+  "N-009289": [
+   "willing_to_raise"
+  ],
+  "N-013391": [
+   "capacity_limited"
+  ],
+  "N-000552": [
+   "willing_to_raise"
+  ],
+  "N-010732": [
+   "willing_to_raise"
+  ],
+  "N-013301": [
+   "willing_to_raise"
+  ],
+  "N-000830": [
+   "none"
+  ],
+  "N-005353": [
+   "willing_to_raise"
+  ],
+  "N-013514": [
+   "willing_to_raise"
+  ],
+  "N-006098": [
+   "willing_to_raise"
+  ],
+  "N-004846": [
+   "willing_to_raise"
+  ],
+  "N-002931": [
+   "capacity_limited"
+  ],
+  "N-011119": [
+   "willing_to_raise"
+  ],
+  "N-013108": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-011410": [
+   "willing_to_raise"
+  ],
+  "N-013003": [
+   "willing_to_raise"
+  ],
+  "N-008602": [
+   "willing_to_raise"
+  ],
+  "N-012725": [
+   "willing_to_raise"
+  ],
+  "N-010357": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-012557": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-005913": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-013158": [
+   "willing_to_raise"
+  ],
+  "N-008871": [
+   "willing_to_raise"
+  ],
+  "N-015097": [
+   "willing_to_raise"
+  ],
+  "N-014695": [
+   "willing_to_raise"
+  ],
+  "N-010455": [
+   "new_or_changed_deal"
+  ],
+  "N-013303": [
+   "willing_to_raise"
+  ],
+  "N-012291": [
+   "none"
+  ],
+  "N-011029": [
+   "capacity_limited",
+   "willing_to_raise"
+  ],
+  "N-014053": [
+   "willing_to_raise"
+  ],
+  "N-003142": [
+   "none"
+  ],
+  "N-010409": [
+   "willing_to_raise"
+  ],
+  "N-010971": [
+   "new_or_changed_deal"
+  ],
+  "N-011951": [
+   "willing_to_raise"
+  ],
+  "N-008821": [
+   "new_or_changed_deal"
+  ],
+  "N-011482": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-004854": [
+   "willing_to_raise"
+  ],
+  "N-005357": [
+   "willing_to_raise"
+  ],
+  "N-005631": [
+   "willing_to_raise"
+  ],
+  "N-002933": [
+   "none"
+  ],
+  "N-010800": [
+   "capacity_limited"
+  ],
+  "N-005852": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-007566": [
+   "willing_to_raise"
+  ],
+  "N-008131": [
+   "willing_to_raise"
+  ],
+  "N-011462": [
+   "willing_to_raise"
+  ],
+  "N-011421": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-009437": [
+   "new_or_changed_deal"
+  ],
+  "N-012489": [
+   "auto_topup_in_place"
+  ],
+  "N-014318": [
+   "willing_to_raise"
+  ],
+  "N-014137": [
+   "willing_to_raise"
+  ],
+  "N-010286": [
+   "willing_to_raise"
+  ],
+  "N-007570": [
+   "auto_topup_in_place"
+  ],
+  "N-003972": [
+   "new_or_changed_deal"
+  ],
+  "N-005641": [
+   "willing_to_raise"
+  ],
+  "N-014227": [
+   "new_or_changed_deal"
+  ],
+  "N-009987": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-014455": [
+   "willing_to_raise"
+  ],
+  "N-006494": [
+   "willing_to_raise"
+  ],
+  "N-001852": [
+   "new_or_changed_deal"
+  ],
+  "N-013940": [
+   "willing_to_raise"
+  ],
+  "N-009316": [
+   "willing_to_raise"
+  ],
+  "N-007556": [
+   "willing_to_raise"
+  ],
+  "N-014035": [
+   "willing_to_raise"
+  ],
+  "N-012424": [
+   "willing_to_raise"
+  ],
+  "N-008042": [
+   "new_or_changed_deal"
+  ],
+  "N-002757": [
+   "unreachable_try_later"
+  ],
+  "N-008903": [
+   "willing_to_raise"
+  ],
+  "N-010276": [
+   "willing_to_raise"
+  ],
+  "N-012472": [
+   "unreachable_try_later"
+  ],
+  "N-004603": [
+   "willing_to_raise"
+  ],
+  "N-013192": [
+   "auto_topup_in_place"
+  ],
+  "N-006106": [
+   "willing_to_raise"
+  ],
+  "N-005917": [
+   "willing_to_raise"
+  ],
+  "N-012787": [
+   "auto_topup_in_place"
+  ],
+  "N-001203": [
+   "new_or_changed_deal"
+  ],
+  "N-006796": [
+   "none"
+  ],
+  "N-014317": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-005304": [
+   "auto_topup_in_place"
+  ],
+  "N-011171": [
+   "new_or_changed_deal"
+  ],
+  "N-013810": [
+   "willing_to_raise"
+  ],
+  "N-011736": [
+   "willing_to_raise"
+  ],
+  "N-010203": [
+   "none"
+  ],
+  "N-007667": [
+   "willing_to_raise"
+  ],
+  "N-010325": [
+   "willing_to_raise"
+  ],
+  "N-010208": [
+   "willing_to_raise"
+  ],
+  "N-003335": [
+   "new_or_changed_deal"
+  ],
+  "N-013222": [
+   "willing_to_raise"
+  ],
+  "N-001426": [
+   "unreachable_try_later"
+  ],
+  "N-008544": [
+   "none"
+  ],
+  "N-014381": [
+   "willing_to_raise"
+  ],
+  "N-012110": [
+   "willing_to_raise"
+  ],
+  "N-009237": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-009181": [
+   "willing_to_raise"
+  ],
+  "N-000234": [
+   "unreachable_try_later"
+  ],
+  "N-011393": [
+   "new_or_changed_deal"
+  ],
+  "N-001815": [
+   "unreachable_try_later"
+  ],
+  "N-012752": [
+   "capacity_limited"
+  ],
+  "RV-000489": [
+   "none"
+  ],
+  "RV-004254": [
+   "oversold_no_availability",
+   "service_or_terms_complaint"
+  ],
+  "RV-005019": [
+   "none"
+  ],
+  "RV-007286": [
+   "service_or_terms_complaint"
+  ],
+  "RV-003294": [
+   "oversold_no_availability"
+  ],
+  "RV-004924": [
+   "oversold_no_availability"
+  ],
+  "RV-004053": [
+   "oversold_no_availability"
+  ],
+  "RV-002905": [
+   "none"
+  ],
+  "RV-002346": [
+   "oversold_no_availability"
+  ],
+  "RV-000260": [
+   "service_or_terms_complaint"
+  ],
+  "RV-007577": [
+   "none"
+  ],
+  "RV-007674": [
+   "service_or_terms_complaint"
+  ],
+  "RV-005413": [
+   "none"
+  ],
+  "RV-008586": [
+   "none"
+  ],
+  "RV-006996": [
+   "service_or_terms_complaint"
+  ],
+  "RV-005021": [
+   "none"
+  ],
+  "RV-000998": [
+   "none"
+  ],
+  "RV-007376": [
+   "service_or_terms_complaint"
+  ],
+  "RV-004790": [
+   "oversold_no_availability"
+  ],
+  "RV-001250": [
+   "oversold_no_availability"
+  ],
+  "RV-004268": [
+   "oversold_no_availability"
+  ],
+  "RV-007314": [
+   "oversold_no_availability"
+  ],
+  "RV-004751": [
+   "none"
+  ],
+  "RV-002590": [
+   "service_or_terms_complaint"
+  ],
+  "RV-005354": [
+   "none"
+  ],
+  "RV-002377": [
+   "none"
+  ],
+  "RV-004696": [
+   "oversold_no_availability"
+  ],
+  "RV-006180": [
+   "oversold_no_availability"
+  ],
+  "RV-004816": [
+   "oversold_no_availability"
+  ],
+  "RV-001488": [
+   "none"
+  ],
+  "RV-006756": [
+   "service_or_terms_complaint"
+  ],
+  "RV-007925": [
+   "service_or_terms_complaint"
+  ],
+  "RV-004753": [
+   "service_or_terms_complaint"
+  ],
+  "RV-004288": [
+   "none"
+  ],
+  "RV-007479": [
+   "none"
+  ],
+  "RV-008044": [
+   "service_or_terms_complaint"
+  ],
+  "RV-007117": [
+   "oversold_no_availability"
+  ],
+  "RV-001588": [
+   "oversold_no_availability"
+  ],
+  "RV-002962": [
+   "service_or_terms_complaint"
+  ],
+  "RV-000449": [
+   "none"
+  ],
+  "RV-000680": [
+   "none"
+  ],
+  "RV-003065": [
+   "none"
+  ],
+  "RV-009907": [
+   "none"
+  ],
+  "RV-006943": [
+   "service_or_terms_complaint"
+  ],
+  "RV-006650": [
+   "oversold_no_availability"
+  ],
+  "RV-005273": [
+   "service_or_terms_complaint"
+  ],
+  "RV-006810": [
+   "service_or_terms_complaint"
+  ],
+  "RV-000890": [
+   "service_or_terms_complaint"
+  ],
+  "RV-008237": [
+   "service_or_terms_complaint"
+  ],
+  "RV-001896": [
+   "none"
+  ],
+  "RV-009795": [
+   "none"
+  ],
+  "RV-001621": [
+   "service_or_terms_complaint"
+  ],
+  "RV-007308": [
+   "oversold_no_availability"
+  ],
+  "RV-009839": [
+   "service_or_terms_complaint"
+  ],
+  "RV-009657": [
+   "service_or_terms_complaint"
+  ],
+  "RV-001808": [
+   "oversold_no_availability"
+  ],
+  "RV-005705": [
+   "service_or_terms_complaint"
+  ],
+  "RV-009710": [
+   "none"
+  ],
+  "RV-008969": [
+   "service_or_terms_complaint"
+  ],
+  "RV-004261": [
+   "oversold_no_availability"
+  ],
+  "RF-002712": [
+   "oversold_no_availability"
+  ],
+  "RF-004465": [
+   "service_or_terms_complaint"
+  ],
+  "RF-002227": [
+   "oversold_no_availability"
+  ],
+  "RF-000933": [
+   "oversold_no_availability"
+  ],
+  "RF-002613": [
+   "oversold_no_availability"
+  ],
+  "RF-002922": [
+   "buyer_remorse_refund"
+  ],
+  "RF-000737": [
+   "service_or_terms_complaint"
+  ],
+  "RF-003987": [
+   "buyer_remorse_refund"
+  ],
+  "RF-002443": [
+   "none"
+  ],
+  "RF-002247": [
+   "buyer_remorse_refund"
+  ],
+  "RF-003486": [
+   "buyer_remorse_refund"
+  ],
+  "RF-002817": [
+   "buyer_remorse_refund"
+  ],
+  "RF-001801": [
+   "buyer_remorse_refund"
+  ],
+  "RF-003533": [
+   "buyer_remorse_refund"
+  ],
+  "RF-003217": [
+   "oversold_no_availability"
+  ],
+  "RF-002077": [
+   "oversold_no_availability"
+  ],
+  "RF-003857": [
+   "oversold_no_availability"
+  ],
+  "RF-002722": [
+   "buyer_remorse_refund"
+  ],
+  "RF-001238": [
+   "oversold_no_availability"
+  ],
+  "RF-002548": [
+   "service_or_terms_complaint"
+  ],
+  "RF-002108": [
+   "buyer_remorse_refund"
+  ],
+  "RF-003562": [
+   "oversold_no_availability"
+  ],
+  "RF-000159": [
+   "buyer_remorse_refund"
+  ],
+  "RF-001393": [
+   "buyer_remorse_refund"
+  ],
+  "RF-002617": [
+   "buyer_remorse_refund"
+  ],
+  "RF-001150": [
+   "buyer_remorse_refund"
+  ],
+  "RF-003899": [
+   "buyer_remorse_refund"
+  ],
+  "RF-004127": [
+   "service_or_terms_complaint"
+  ],
+  "RF-002252": [
+   "oversold_no_availability"
+  ],
+  "RF-002801": [
+   "buyer_remorse_refund"
+  ],
+  "RF-001309": [
+   "buyer_remorse_refund"
+  ],
+  "RF-003339": [
+   "buyer_remorse_refund"
+  ],
+  "RF-001889": [
+   "buyer_remorse_refund"
+  ],
+  "RF-000529": [
+   "buyer_remorse_refund"
+  ],
+  "RF-003932": [
+   "service_or_terms_complaint"
+  ],
+  "RF-002170": [
+   "service_or_terms_complaint"
+  ],
+  "RF-004115": [
+   "buyer_remorse_refund"
+  ],
+  "RF-000786": [
+   "buyer_remorse_refund"
+  ],
+  "RF-000317": [
+   "oversold_no_availability"
+  ],
+  "RF-002321": [
+   "buyer_remorse_refund"
+  ],
+  "RF-001777": [
+   "buyer_remorse_refund"
+  ],
+  "RF-003623": [
+   "service_or_terms_complaint"
+  ],
+  "RF-004397": [
+   "buyer_remorse_refund"
+  ],
+  "RF-001043": [
+   "none"
+  ],
+  "RF-002150": [
+   "oversold_no_availability"
+  ],
+  "RF-001367": [
+   "buyer_remorse_refund"
+  ],
+  "RF-004033": [
+   "buyer_remorse_refund"
+  ],
+  "RF-001763": [
+   "buyer_remorse_refund"
+  ],
+  "RF-003156": [
+   "buyer_remorse_refund"
+  ],
+  "RF-004137": [
+   "buyer_remorse_refund"
+  ],
+  "RF-000809": [
+   "service_or_terms_complaint"
+  ],
+  "RF-003255": [
+   "buyer_remorse_refund"
+  ],
+  "RF-000075": [
+   "none"
+  ],
+  "RF-004276": [
+   "buyer_remorse_refund"
+  ],
+  "RF-002576": [
+   "buyer_remorse_refund"
+  ],
+  "RF-003986": [
+   "buyer_remorse_refund"
+  ],
+  "RF-002442": [
+   "buyer_remorse_refund"
+  ],
+  "RF-000654": [
+   "buyer_remorse_refund"
+  ],
+  "RF-000179": [
+   "buyer_remorse_refund"
+  ],
+  "RF-004007": [
+   "buyer_remorse_refund"
+  ]
+ },
+ "labels_B": {
+  "DAR-000418": [
+   "capacity_limited"
+  ],
+  "DAR-001683": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-002275": [
+   "willing_to_raise"
+  ],
+  "DAR-001785": [
+   "willing_to_raise"
+  ],
+  "DAR-000011": [
+   "declined_no_reason"
+  ],
+  "DAR-001547": [
+   "unreachable_try_later"
+  ],
+  "DAR-000927": [
+   "willing_to_raise"
+  ],
+  "DAR-002069": [
+   "unreachable_try_later"
+  ],
+  "DAR-000863": [
+   "willing_to_raise",
+   "link_or_trust_confusion"
+  ],
+  "DAR-001204": [
+   "new_or_changed_deal"
+  ],
+  "DAR-001035": [
+   "willing_to_raise"
+  ],
+  "DAR-001157": [
+   "willing_to_raise"
+  ],
+  "DAR-001174": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-002537": [
+   "willing_to_raise"
+  ],
+  "DAR-002516": [
+   "auto_topup_in_place",
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-001114": [
+   "unreachable_try_later"
+  ],
+  "DAR-002573": [
+   "alert_fatigue_opt_out",
+   "declined_no_reason"
+  ],
+  "DAR-002681": [
+   "unreachable_try_later"
+  ],
+  "DAR-000368": [
+   "declined_no_reason"
+  ],
+  "DAR-002718": [
+   "unreachable_try_later"
+  ],
+  "DAR-002617": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-001260": [
+   "unreachable_try_later"
+  ],
+  "DAR-000326": [
+   "willing_to_raise"
+  ],
+  "DAR-000959": [
+   "unreachable_try_later"
+  ],
+  "DAR-000977": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-001344": [
+   "new_or_changed_deal",
+   "link_or_trust_confusion"
+  ],
+  "DAR-001760": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-002773": [
+   "unreachable_try_later"
+  ],
+  "DAR-001042": [
+   "self_served_raise_done"
+  ],
+  "DAR-002832": [
+   "new_or_changed_deal"
+  ],
+  "DAR-000552": [
+   "capacity_limited"
+  ],
+  "DAR-000236": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-002232": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-002132": [
+   "unreachable_try_later"
+  ],
+  "DAR-002129": [
+   "willing_to_raise"
+  ],
+  "DAR-000380": [
+   "self_served_raise_done"
+  ],
+  "DAR-002118": [
+   "willing_to_raise"
+  ],
+  "DAR-001650": [
+   "unreachable_try_later"
+  ],
+  "DAR-001163": [
+   "willing_to_raise"
+  ],
+  "DAR-001740": [
+   "willing_to_raise"
+  ],
+  "DAR-001194": [
+   "capacity_limited"
+  ],
+  "DAR-000290": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-000448": [
+   "self_served_raise_done"
+  ],
+  "DAR-001365": [
+   "capacity_limited"
+  ],
+  "DAR-000585": [
+   "unreachable_try_later"
+  ],
+  "DAR-002668": [
+   "willing_to_raise"
+  ],
+  "DAR-000950": [
+   "willing_to_raise"
+  ],
+  "DAR-002826": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-002820": [
+   "unreachable_try_later"
+  ],
+  "DAR-001319": [
+   "auto_topup_in_place"
+  ],
+  "DAR-000320": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-002772": [
+   "capacity_limited"
+  ],
+  "DAR-000888": [
+   "alert_fatigue_opt_out"
+  ],
+  "DAR-002209": [
+   "new_or_changed_deal"
+  ],
+  "DAR-000701": [
+   "willing_to_raise"
+  ],
+  "DAR-001242": [
+   "willing_to_raise"
+  ],
+  "DAR-000728": [
+   "new_or_changed_deal"
+  ],
+  "DAR-001418": [
+   "unreachable_try_later"
+  ],
+  "DAR-000364": [
+   "unreachable_try_later"
+  ],
+  "DAR-001558": [
+   "self_served_raise_done"
+  ],
+  "DAR-002469": [
+   "self_served_raise_done"
+  ],
+  "DAR-000832": [
+   "capacity_limited"
+  ],
+  "DAR-001137": [
+   "unreachable_try_later"
+  ],
+  "DAR-000993": [
+   "new_or_changed_deal"
+  ],
+  "DAR-001087": [
+   "capacity_limited"
+  ],
+  "DAR-000785": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-001036": [
+   "unreachable_try_later"
+  ],
+  "DAR-001510": [
+   "link_or_trust_confusion"
+  ],
+  "DAR-000982": [
+   "new_or_changed_deal"
+  ],
+  "DAR-001069": [
+   "self_served_raise_done"
+  ],
+  "DAR-001713": [
+   "unreachable_try_later"
+  ],
+  "DAR-000304": [
+   "unreachable_try_later"
+  ],
+  "DAR-000928": [
+   "new_or_changed_deal"
+  ],
+  "DAR-000488": [
+   "unreachable_try_later"
+  ],
+  "DAR-000938": [
+   "auto_topup_in_place"
+  ],
+  "DAR-001066": [
+   "new_or_changed_deal"
+  ],
+  "DAR-000638": [
+   "new_or_changed_deal"
+  ],
+  "DAR-001705": [
+   "willing_to_raise",
+   "capacity_limited"
+  ],
+  "DAR-001162": [
+   "capacity_limited"
+  ],
+  "DAR-002204": [
+   "willing_to_raise"
+  ],
+  "N-010266": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-007978": [
+   "willing_to_raise"
+  ],
+  "N-006570": [
+   "new_or_changed_deal"
+  ],
+  "N-006891": [
+   "willing_to_raise"
+  ],
+  "N-012232": [
+   "unreachable_try_later"
+  ],
+  "N-007373": [
+   "willing_to_raise"
+  ],
+  "N-009511": [
+   "auto_topup_in_place"
+  ],
+  "N-009039": [
+   "none"
+  ],
+  "N-008797": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-011862": [
+   "auto_topup_in_place"
+  ],
+  "N-008765": [
+   "new_or_changed_deal"
+  ],
+  "N-013853": [
+   "willing_to_raise"
+  ],
+  "N-007635": [
+   "willing_to_raise"
+  ],
+  "N-005459": [
+   "willing_to_raise"
+  ],
+  "N-011128": [
+   "willing_to_raise"
+  ],
+  "N-008931": [
+   "auto_topup_in_place"
+  ],
+  "N-009810": [
+   "new_or_changed_deal"
+  ],
+  "N-008488": [
+   "unreachable_try_later"
+  ],
+  "N-006026": [
+   "willing_to_raise"
+  ],
+  "N-004476": [
+   "capacity_limited"
+  ],
+  "N-005538": [
+   "capacity_limited"
+  ],
+  "N-008483": [
+   "willing_to_raise"
+  ],
+  "N-011906": [
+   "new_or_changed_deal"
+  ],
+  "N-005209": [
+   "willing_to_raise"
+  ],
+  "N-007999": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-003875": [
+   "auto_topup_in_place"
+  ],
+  "N-000242": [
+   "capacity_limited"
+  ],
+  "N-011580": [
+   "willing_to_raise"
+  ],
+  "N-005231": [
+   "willing_to_raise"
+  ],
+  "N-005192": [
+   "willing_to_raise"
+  ],
+  "N-014114": [
+   "willing_to_raise"
+  ],
+  "N-014078": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-014308": [
+   "new_or_changed_deal"
+  ],
+  "N-014952": [
+   "willing_to_raise"
+  ],
+  "N-011658": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-012908": [
+   "willing_to_raise"
+  ],
+  "N-000328": [
+   "capacity_limited"
+  ],
+  "N-009044": [
+   "willing_to_raise"
+  ],
+  "N-010797": [
+   "willing_to_raise"
+  ],
+  "N-014680": [
+   "willing_to_raise"
+  ],
+  "N-011652": [
+   "willing_to_raise"
+  ],
+  "N-010004": [
+   "willing_to_raise"
+  ],
+  "N-005556": [
+   "willing_to_raise"
+  ],
+  "N-011975": [
+   "new_or_changed_deal"
+  ],
+  "N-005401": [
+   "willing_to_raise"
+  ],
+  "N-008396": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-006306": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-002582": [
+   "new_or_changed_deal"
+  ],
+  "N-012395": [
+   "willing_to_raise"
+  ],
+  "N-012339": [
+   "new_or_changed_deal"
+  ],
+  "N-010383": [
+   "willing_to_raise"
+  ],
+  "N-012735": [
+   "willing_to_raise",
+   "capacity_limited"
+  ],
+  "N-005983": [
+   "new_or_changed_deal"
+  ],
+  "N-009772": [
+   "willing_to_raise"
+  ],
+  "N-003037": [
+   "none"
+  ],
+  "N-009593": [
+   "willing_to_raise"
+  ],
+  "N-014672": [
+   "willing_to_raise"
+  ],
+  "N-008037": [
+   "willing_to_raise"
+  ],
+  "N-014065": [
+   "willing_to_raise"
+  ],
+  "N-010141": [
+   "capacity_limited"
+  ],
+  "N-008197": [
+   "new_or_changed_deal"
+  ],
+  "N-010933": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-001453": [
+   "willing_to_raise"
+  ],
+  "N-005491": [
+   "new_or_changed_deal",
+   "willing_to_raise"
+  ],
+  "N-010267": [
+   "willing_to_raise"
+  ],
+  "N-007721": [
+   "willing_to_raise"
+  ],
+  "N-012663": [
+   "willing_to_raise"
+  ],
+  "N-013894": [
+   "willing_to_raise"
+  ],
+  "N-012943": [
+   "new_or_changed_deal"
+  ],
+  "N-012417": [
+   "willing_to_raise"
+  ],
+  "N-011542": [
+   "willing_to_raise"
+  ],
+  "N-014390": [
+   "willing_to_raise"
+  ],
+  "N-006916": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "N-012391": [
+   "willing_to_raise"
+  ],
+  "N-005901": [
+   "unreachable_try_later"
+  ],
+  "N-008256": [
+   "willing_to_raise"
+  ],
+  "N-010321": [
+   "new_or_changed_deal"
+  ],
+  "N-012751": [
+   "willing_to_raise"
+  ],
+  "N-010939": [
+   "willing_to_raise"
+  ],
+  "N-005741": [
+   "willing_to_raise",
+   "new_or_changed_deal"
+  ],
+  "RV-008233": [
+   "oversold_no_availability"
+  ],
+  "RV-009082": [
+   "service_or_terms_complaint"
+  ],
+  "RV-003925": [
+   "oversold_no_availability"
+  ],
+  "RV-003941": [
+   "oversold_no_availability"
+  ],
+  "RV-009787": [
+   "service_or_terms_complaint"
+  ],
+  "RV-000945": [
+   "none"
+  ],
+  "RV-005636": [
+   "service_or_terms_complaint"
+  ],
+  "RV-003463": [
+   "none"
+  ],
+  "RV-002730": [
+   "service_or_terms_complaint"
+  ],
+  "RV-000689": [
+   "none"
+  ],
+  "RV-005715": [
+   "oversold_no_availability"
+  ],
+  "RV-000829": [
+   "none"
+  ],
+  "RV-004123": [
+   "oversold_no_availability"
+  ],
+  "RV-004912": [
+   "oversold_no_availability"
+  ],
+  "RV-004852": [
+   "oversold_no_availability"
+  ],
+  "RV-000989": [
+   "oversold_no_availability"
+  ],
+  "RV-006261": [
+   "service_or_terms_complaint"
+  ],
+  "RV-008031": [
+   "none"
+  ],
+  "RV-003961": [
+   "oversold_no_availability"
+  ],
+  "RV-008467": [
+   "service_or_terms_complaint"
+  ],
+  "RV-002523": [
+   "service_or_terms_complaint"
+  ],
+  "RV-006665": [
+   "service_or_terms_complaint"
+  ],
+  "RV-004831": [
+   "oversold_no_availability"
+  ],
+  "RV-002779": [
+   "none"
+  ],
+  "RV-002199": [
+   "oversold_no_availability"
+  ],
+  "RV-005613": [
+   "oversold_no_availability"
+  ],
+  "RV-007907": [
+   "oversold_no_availability"
+  ],
+  "RV-000564": [
+   "oversold_no_availability"
+  ],
+  "RV-006972": [
+   "oversold_no_availability"
+  ],
+  "RV-007212": [
+   "service_or_terms_complaint"
+  ],
+  "RV-005584": [
+   "service_or_terms_complaint"
+  ],
+  "RV-004681": [
+   "oversold_no_availability"
+  ],
+  "RV-004760": [
+   "none"
+  ],
+  "RV-009317": [
+   "service_or_terms_complaint"
+  ],
+  "RV-004577": [
+   "oversold_no_availability"
+  ],
+  "RV-003127": [
+   "none"
+  ],
+  "RV-005322": [
+   "service_or_terms_complaint"
+  ],
+  "RV-007056": [
+   "service_or_terms_complaint"
+  ],
+  "RV-007279": [
+   "oversold_no_availability"
+  ],
+  "RV-007221": [
+   "none"
+  ],
+  "RF-000144": [
+   "buyer_remorse_refund"
+  ],
+  "RF-002163": [
+   "buyer_remorse_refund"
+  ],
+  "RF-003576": [
+   "buyer_remorse_refund"
+  ],
+  "RF-002795": [
+   "buyer_remorse_refund"
+  ],
+  "RF-000983": [
+   "service_or_terms_complaint"
+  ],
+  "RF-004166": [
+   "buyer_remorse_refund"
+  ],
+  "RF-001034": [
+   "oversold_no_availability"
+  ],
+  "RF-000443": [
+   "buyer_remorse_refund"
+  ],
+  "RF-000932": [
+   "buyer_remorse_refund"
+  ],
+  "RF-000898": [
+   "buyer_remorse_refund"
+  ],
+  "RF-004460": [
+   "buyer_remorse_refund"
+  ],
+  "RF-002992": [
+   "buyer_remorse_refund"
+  ],
+  "RF-000637": [
+   "buyer_remorse_refund"
+  ],
+  "RF-000822": [
+   "buyer_remorse_refund"
+  ],
+  "RF-000849": [
+   "oversold_no_availability"
+  ],
+  "RF-002550": [
+   "service_or_terms_complaint"
+  ],
+  "RF-000134": [
+   "buyer_remorse_refund"
+  ],
+  "RF-001985": [
+   "service_or_terms_complaint"
+  ],
+  "RF-000600": [
+   "buyer_remorse_refund"
+  ],
+  "RF-002361": [
+   "buyer_remorse_refund"
+  ],
+  "RF-003914": [
+   "service_or_terms_complaint"
+  ],
+  "RF-002539": [
+   "service_or_terms_complaint"
+  ],
+  "RF-004194": [
+   "buyer_remorse_refund"
+  ],
+  "RF-002149": [
+   "buyer_remorse_refund"
+  ],
+  "RF-000482": [
+   "buyer_remorse_refund"
+  ],
+  "RF-003451": [
+   "buyer_remorse_refund"
+  ],
+  "RF-001469": [
+   "buyer_remorse_refund"
+  ],
+  "RF-001741": [
+   "buyer_remorse_refund"
+  ],
+  "RF-001622": [
+   "buyer_remorse_refund"
+  ],
+  "RF-003786": [
+   "buyer_remorse_refund"
+  ],
+  "RF-002233": [
+   "oversold_no_availability"
+  ],
+  "RF-001097": [
+   "buyer_remorse_refund"
+  ],
+  "RF-002378": [
+   "oversold_no_availability"
+  ],
+  "RF-001891": [
+   "service_or_terms_complaint"
+  ],
+  "RF-001355": [
+   "oversold_no_availability"
+  ],
+  "RF-000432": [
+   "buyer_remorse_refund"
+  ],
+  "RF-001188": [
+   "service_or_terms_complaint"
+  ],
+  "RF-002497": [
+   "buyer_remorse_refund"
+  ],
+  "RF-003770": [
+   "oversold_no_availability"
+  ],
+  "RF-000669": [
+   "oversold_no_availability"
+  ]
+ },
+ "caveats": [
+  "Merchant replies are templated synthetic-looking text; many near-duplicates differ only by name/number, so counts overstate independent evidence.",
+  "Rep notes are overwhelmingly positive (cap raised) so call-conversion rate from notes is survivorship-biased: failed calls are mostly 'vm'/'no answer' one-liners.",
+  "Rep notes mention 'top up'/'auto top-up' in contradicting ways: 'top up not set. did it w/ M on phone' and 'check auto top-up status' are NOT auto_topup_in_place; labelled willing_to_raise / unreachable only.",
+  "N-011029: merchant said 'we're full up, no more please!' then days later asked for 20->35; a decline can reverse (capacity_limited labelled with willing_to_raise).",
+  "Auto-top-up merchants still landing in the rep queue (N-009511, N-011862) and replying 'why am I getting an email' means alert routing leaks; these are skip_call.",
+  "Replies like 'Not bothered about the link, just make it 15 pls' and 'link won't open, please just make it 20' are raise requests (willing_to_raise) even though they reject/can't use the link; the latter also tagged link_or_trust_confusion.",
+  "Out-of-office replies sometimes name a delegate with authority (e.g. Abbie, Beth, Alina); call_later could be call_now to that person.",
+  "Phishing/scam replies (e.g. DAR-002397, DAR-001086) show the sold-out email is mistrusted; a call is needed since the link will not be used.",
+  "Merchant 'Happy to stay sold out' / 'jam packed till after Christmas' / 'fully booked until April' are capacity_limited but time-bound: call_later at the stated date (DAR-000552, DAR-001194, DAR-001087, DAR-001162 in B).",
+  "Reply 'Please don't set up any top-up either' (capacity_limited) means do not offer auto top-up; relevant for restock risk.",
+  "Review/refund source text is customer-side: oversold_no_availability does not name the deal's cap, and some 'wait N weeks' reviews (e.g. RV-004696, RV-001588) are mild 3-star; treated as availability signal because wait length exceeds typical validity. Unclear whether the reviewer's merchant is the one that sold out.",
+  "Refund texts like 'Didn't realise 4 week wait' (RF-001763) are cooling-off remorse, labelled buyer_remorse_refund only; wrong-code / invalid-voucher refunds (RF-002443, RF-001043, RF-000075) are platform code errors, labelled none.",
+  "Minor review nitpicks (signage, heating, watered cocktails, tired kit, light pressure, upselling) and vague reviews ('Grim.', 'Complete waste of time') are labelled none; they are common but carry no call signal.",
+  "Rep notes with banter ('squealed down the phone', 'bless her') bury the outcome; numbers in notes can be a new cap OR an old cap OR price (N-010203 pricing note, N-002933 'usual cap of 10'); those labelled none/CAP.",
+  "Rep notes about 'cap stays at 10' with staff off sick (N-012912, B L107) are capacity_limited, call_later after staff return.",
+  "Mojibake ignored. No wrong-merchant replies detected; some replies ('Which deal is this?', 'I haven't noticed any bookings') may be mis-sent or confused-merchant cases.",
+  "Sample B labelled with the same 12 themes and no revisions; B items none-label count: 11 of 240."
+ ]
+}

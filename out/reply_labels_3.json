@@ -1,0 +1,2176 @@
+{
+"DAR-001421": [
+"willing_to_raise"
+],
+"DAR-001422": [
+"unreachable_try_later"
+],
+"DAR-001423": [
+"willing_to_raise"
+],
+"DAR-001424": [
+"willing_to_raise"
+],
+"DAR-001425": [
+"willing_to_raise"
+],
+"DAR-001426": [
+"auto_topup_in_place"
+],
+"DAR-001427": [
+"declined_no_reason"
+],
+"DAR-001428": [
+"auto_topup_in_place"
+],
+"DAR-001429": [
+"capacity_limited"
+],
+"DAR-001430": [
+"unreachable_try_later"
+],
+"DAR-001431": [
+"link_or_trust_confusion"
+],
+"DAR-001432": [
+"self_served_raise_done"
+],
+"DAR-001433": [
+"self_served_raise_done"
+],
+"DAR-001434": [
+"willing_to_raise"
+],
+"DAR-001435": [
+"new_or_changed_deal"
+],
+"DAR-001436": [
+"capacity_limited"
+],
+"DAR-001437": [
+"willing_to_raise"
+],
+"DAR-001438": [
+"capacity_limited"
+],
+"DAR-001439": [
+"auto_topup_in_place",
+"link_or_trust_confusion"
+],
+"DAR-001440": [
+"self_served_raise_done"
+],
+"DAR-001441": [
+"willing_to_raise"
+],
+"DAR-001442": [
+"unreachable_try_later"
+],
+"DAR-001443": [
+"new_or_changed_deal"
+],
+"DAR-001444": [
+"new_or_changed_deal"
+],
+"DAR-001445": [
+"capacity_limited"
+],
+"DAR-001446": [
+"willing_to_raise"
+],
+"DAR-001447": [
+"declined_no_reason"
+],
+"DAR-001448": [
+"alert_fatigue_opt_out"
+],
+"DAR-001449": [
+"auto_topup_in_place"
+],
+"DAR-001450": [
+"unreachable_try_later"
+],
+"DAR-001451": [
+"unreachable_try_later"
+],
+"DAR-001452": [
+"self_served_raise_done"
+],
+"DAR-001453": [
+"unreachable_try_later"
+],
+"DAR-001454": [
+"declined_no_reason"
+],
+"DAR-001455": [
+"link_or_trust_confusion"
+],
+"DAR-001456": [
+"willing_to_raise"
+],
+"DAR-001457": [
+"new_or_changed_deal"
+],
+"DAR-001458": [
+"unreachable_try_later"
+],
+"DAR-001459": [
+"willing_to_raise"
+],
+"DAR-001460": [
+"declined_no_reason"
+],
+"DAR-001461": [
+"willing_to_raise"
+],
+"DAR-001462": [
+"capacity_limited"
+],
+"DAR-001463": [
+"willing_to_raise"
+],
+"DAR-001464": [
+"alert_fatigue_opt_out"
+],
+"DAR-001465": [
+"self_served_raise_done"
+],
+"DAR-001466": [
+"declined_no_reason"
+],
+"DAR-001467": [
+"auto_topup_in_place"
+],
+"DAR-001468": [
+"capacity_limited"
+],
+"DAR-001469": [
+"willing_to_raise"
+],
+"DAR-001470": [
+"unreachable_try_later"
+],
+"DAR-001471": [
+"willing_to_raise",
+"capacity_limited"
+],
+"DAR-001472": [
+"alert_fatigue_opt_out"
+],
+"DAR-001473": [
+"willing_to_raise",
+"link_or_trust_confusion"
+],
+"DAR-001474": [
+"auto_topup_in_place"
+],
+"DAR-001475": [
+"alert_fatigue_opt_out",
+"declined_no_reason"
+],
+"DAR-001476": [
+"unreachable_try_later"
+],
+"DAR-001477": [
+"unreachable_try_later"
+],
+"DAR-001478": [
+"link_or_trust_confusion"
+],
+"DAR-001479": [
+"declined_no_reason"
+],
+"DAR-001480": [
+"link_or_trust_confusion"
+],
+"DAR-001481": [
+"willing_to_raise"
+],
+"DAR-001482": [
+"capacity_limited"
+],
+"DAR-001483": [
+"unreachable_try_later"
+],
+"DAR-001484": [
+"willing_to_raise"
+],
+"DAR-001485": [
+"new_or_changed_deal"
+],
+"DAR-001486": [
+"willing_to_raise"
+],
+"DAR-001487": [
+"unreachable_try_later"
+],
+"DAR-001488": [
+"self_served_raise_done"
+],
+"DAR-001489": [
+"new_or_changed_deal"
+],
+"DAR-001490": [
+"link_or_trust_confusion"
+],
+"DAR-001491": [
+"declined_no_reason"
+],
+"DAR-001492": [
+"capacity_limited"
+],
+"DAR-001493": [
+"willing_to_raise",
+"capacity_limited"
+],
+"DAR-001494": [
+"self_served_raise_done"
+],
+"DAR-001495": [
+"willing_to_raise"
+],
+"DAR-001496": [
+"link_or_trust_confusion"
+],
+"DAR-001497": [
+"willing_to_raise"
+],
+"DAR-001498": [
+"new_or_changed_deal"
+],
+"DAR-001499": [
+"unreachable_try_later"
+],
+"DAR-001500": [
+"unreachable_try_later"
+],
+"DAR-001501": [
+"new_or_changed_deal"
+],
+"DAR-001502": [
+"capacity_limited"
+],
+"DAR-001503": [
+"auto_topup_in_place"
+],
+"DAR-001504": [
+"link_or_trust_confusion"
+],
+"DAR-001505": [
+"willing_to_raise"
+],
+"DAR-001506": [
+"declined_no_reason"
+],
+"DAR-001507": [
+"auto_topup_in_place"
+],
+"DAR-001508": [
+"unreachable_try_later"
+],
+"DAR-001509": [
+"link_or_trust_confusion"
+],
+"DAR-001510": [
+"link_or_trust_confusion"
+],
+"DAR-001511": [
+"unreachable_try_later"
+],
+"DAR-001512": [
+"willing_to_raise"
+],
+"DAR-001513": [
+"unreachable_try_later"
+],
+"DAR-001514": [
+"unreachable_try_later"
+],
+"DAR-001515": [
+"auto_topup_in_place"
+],
+"DAR-001516": [
+"unreachable_try_later"
+],
+"DAR-001517": [
+"new_or_changed_deal"
+],
+"DAR-001518": [
+"capacity_limited",
+"new_or_changed_deal"
+],
+"DAR-001519": [
+"unreachable_try_later"
+],
+"DAR-001520": [
+"auto_topup_in_place"
+],
+"DAR-001521": [
+"willing_to_raise"
+],
+"DAR-001522": [
+"willing_to_raise"
+],
+"DAR-001523": [
+"capacity_limited"
+],
+"DAR-001524": [
+"willing_to_raise"
+],
+"DAR-001525": [
+"willing_to_raise",
+"capacity_limited"
+],
+"DAR-001526": [
+"alert_fatigue_opt_out"
+],
+"DAR-001527": [
+"self_served_raise_done"
+],
+"DAR-001528": [
+"new_or_changed_deal"
+],
+"DAR-001529": [
+"new_or_changed_deal"
+],
+"DAR-001530": [
+"link_or_trust_confusion"
+],
+"DAR-001531": [
+"auto_topup_in_place"
+],
+"DAR-001532": [
+"self_served_raise_done"
+],
+"DAR-001533": [
+"self_served_raise_done"
+],
+"DAR-001534": [
+"alert_fatigue_opt_out"
+],
+"DAR-001535": [
+"link_or_trust_confusion"
+],
+"DAR-001536": [
+"willing_to_raise",
+"capacity_limited"
+],
+"DAR-001537": [
+"willing_to_raise"
+],
+"DAR-001538": [
+"new_or_changed_deal"
+],
+"DAR-001539": [
+"link_or_trust_confusion"
+],
+"DAR-001540": [
+"capacity_limited"
+],
+"DAR-001541": [
+"declined_no_reason"
+],
+"DAR-001542": [
+"unreachable_try_later"
+],
+"DAR-001543": [
+"willing_to_raise"
+],
+"DAR-001544": [
+"willing_to_raise"
+],
+"DAR-001545": [
+"willing_to_raise"
+],
+"DAR-001546": [
+"willing_to_raise"
+],
+"DAR-001547": [
+"unreachable_try_later"
+],
+"DAR-001548": [
+"new_or_changed_deal"
+],
+"DAR-001549": [
+"willing_to_raise"
+],
+"DAR-001550": [
+"self_served_raise_done"
+],
+"DAR-001551": [
+"unreachable_try_later"
+],
+"DAR-001552": [
+"alert_fatigue_opt_out"
+],
+"DAR-001553": [
+"unreachable_try_later"
+],
+"DAR-001554": [
+"auto_topup_in_place"
+],
+"DAR-001555": [
+"self_served_raise_done"
+],
+"DAR-001556": [
+"auto_topup_in_place"
+],
+"DAR-001557": [
+"capacity_limited",
+"new_or_changed_deal"
+],
+"DAR-001558": [
+"self_served_raise_done"
+],
+"DAR-001559": [
+"self_served_raise_done"
+],
+"DAR-001560": [
+"unreachable_try_later"
+],
+"DAR-001561": [
+"declined_no_reason"
+],
+"DAR-001562": [
+"auto_topup_in_place"
+],
+"DAR-001563": [
+"auto_topup_in_place"
+],
+"DAR-001564": [
+"unreachable_try_later"
+],
+"DAR-001565": [
+"new_or_changed_deal"
+],
+"DAR-001566": [
+"willing_to_raise"
+],
+"DAR-001567": [
+"unreachable_try_later"
+],
+"DAR-001568": [
+"willing_to_raise"
+],
+"DAR-001569": [
+"willing_to_raise"
+],
+"DAR-001570": [
+"self_served_raise_done"
+],
+"DAR-001571": [
+"declined_no_reason"
+],
+"DAR-001572": [
+"auto_topup_in_place"
+],
+"DAR-001573": [
+"self_served_raise_done"
+],
+"DAR-001574": [
+"alert_fatigue_opt_out"
+],
+"DAR-001575": [
+"willing_to_raise"
+],
+"DAR-001576": [
+"capacity_limited"
+],
+"DAR-001577": [
+"alert_fatigue_opt_out",
+"declined_no_reason"
+],
+"DAR-001578": [
+"unreachable_try_later"
+],
+"DAR-001579": [
+"link_or_trust_confusion"
+],
+"DAR-001580": [
+"link_or_trust_confusion"
+],
+"DAR-001581": [
+"willing_to_raise"
+],
+"DAR-001582": [
+"declined_no_reason"
+],
+"DAR-001583": [
+"willing_to_raise"
+],
+"DAR-001584": [
+"auto_topup_in_place"
+],
+"DAR-001585": [
+"alert_fatigue_opt_out"
+],
+"DAR-001586": [
+"alert_fatigue_opt_out",
+"declined_no_reason"
+],
+"DAR-001587": [
+"declined_no_reason"
+],
+"DAR-001588": [
+"alert_fatigue_opt_out"
+],
+"DAR-001589": [
+"unreachable_try_later"
+],
+"DAR-001590": [
+"capacity_limited",
+"new_or_changed_deal"
+],
+"DAR-001591": [
+"unreachable_try_later"
+],
+"DAR-001592": [
+"willing_to_raise"
+],
+"DAR-001593": [
+"self_served_raise_done"
+],
+"DAR-001594": [
+"self_served_raise_done"
+],
+"DAR-001595": [
+"willing_to_raise"
+],
+"DAR-001596": [
+"unreachable_try_later"
+],
+"DAR-001597": [
+"willing_to_raise"
+],
+"DAR-001598": [
+"unreachable_try_later"
+],
+"DAR-001599": [
+"capacity_limited"
+],
+"DAR-001600": [
+"link_or_trust_confusion"
+],
+"DAR-001601": [
+"auto_topup_in_place"
+],
+"DAR-001602": [
+"capacity_limited"
+],
+"DAR-001603": [
+"capacity_limited"
+],
+"DAR-001604": [
+"new_or_changed_deal"
+],
+"DAR-001605": [
+"unreachable_try_later"
+],
+"DAR-001606": [
+"willing_to_raise"
+],
+"DAR-001607": [
+"capacity_limited"
+],
+"DAR-001608": [
+"willing_to_raise"
+],
+"DAR-001609": [
+"alert_fatigue_opt_out"
+],
+"DAR-001610": [
+"willing_to_raise"
+],
+"DAR-001611": [
+"link_or_trust_confusion"
+],
+"DAR-001612": [
+"unreachable_try_later"
+],
+"DAR-001613": [
+"auto_topup_in_place"
+],
+"DAR-001614": [
+"willing_to_raise"
+],
+"DAR-001615": [
+"willing_to_raise"
+],
+"DAR-001616": [
+"auto_topup_in_place"
+],
+"DAR-001617": [
+"auto_topup_in_place",
+"alert_fatigue_opt_out"
+],
+"DAR-001618": [
+"willing_to_raise"
+],
+"DAR-001619": [
+"unreachable_try_later"
+],
+"DAR-001620": [
+"auto_topup_in_place"
+],
+"DAR-001621": [
+"auto_topup_in_place"
+],
+"DAR-001622": [
+"auto_topup_in_place"
+],
+"DAR-001623": [
+"unreachable_try_later"
+],
+"DAR-001624": [
+"alert_fatigue_opt_out"
+],
+"DAR-001625": [
+"link_or_trust_confusion"
+],
+"DAR-001626": [
+"declined_no_reason"
+],
+"DAR-001627": [
+"unreachable_try_later"
+],
+"DAR-001628": [
+"unreachable_try_later"
+],
+"DAR-001629": [
+"willing_to_raise"
+],
+"DAR-001630": [
+"new_or_changed_deal"
+],
+"DAR-001631": [
+"link_or_trust_confusion"
+],
+"DAR-001632": [
+"willing_to_raise"
+],
+"DAR-001633": [
+"unreachable_try_later"
+],
+"DAR-001634": [
+"new_or_changed_deal",
+"capacity_limited"
+],
+"DAR-001635": [
+"willing_to_raise"
+],
+"DAR-001636": [
+"willing_to_raise"
+],
+"DAR-001637": [
+"unreachable_try_later"
+],
+"DAR-001638": [
+"unreachable_try_later"
+],
+"DAR-001639": [
+"declined_no_reason"
+],
+"DAR-001640": [
+"unreachable_try_later"
+],
+"DAR-001641": [
+"unreachable_try_later"
+],
+"DAR-001642": [
+"willing_to_raise"
+],
+"DAR-001643": [
+"unreachable_try_later"
+],
+"DAR-001644": [
+"new_or_changed_deal"
+],
+"DAR-001645": [
+"link_or_trust_confusion"
+],
+"DAR-001646": [
+"willing_to_raise"
+],
+"DAR-001647": [
+"alert_fatigue_opt_out"
+],
+"DAR-001648": [
+"auto_topup_in_place"
+],
+"DAR-001649": [
+"declined_no_reason"
+],
+"DAR-001650": [
+"unreachable_try_later"
+],
+"DAR-001651": [
+"unreachable_try_later"
+],
+"DAR-001652": [
+"willing_to_raise"
+],
+"DAR-001653": [
+"link_or_trust_confusion"
+],
+"DAR-001654": [
+"unreachable_try_later"
+],
+"DAR-001655": [
+"declined_no_reason"
+],
+"DAR-001656": [
+"unreachable_try_later"
+],
+"DAR-001657": [
+"capacity_limited"
+],
+"DAR-001658": [
+"auto_topup_in_place"
+],
+"DAR-001659": [
+"willing_to_raise"
+],
+"DAR-001660": [
+"alert_fatigue_opt_out"
+],
+"DAR-001661": [
+"capacity_limited"
+],
+"DAR-001662": [
+"willing_to_raise"
+],
+"DAR-001663": [
+"none"
+],
+"DAR-001664": [
+"auto_topup_in_place"
+],
+"DAR-001665": [
+"alert_fatigue_opt_out"
+],
+"DAR-001666": [
+"willing_to_raise"
+],
+"DAR-001667": [
+"link_or_trust_confusion"
+],
+"DAR-001668": [
+"auto_topup_in_place"
+],
+"DAR-001669": [
+"declined_no_reason"
+],
+"DAR-001670": [
+"willing_to_raise",
+"capacity_limited"
+],
+"DAR-001671": [
+"unreachable_try_later"
+],
+"DAR-001672": [
+"unreachable_try_later"
+],
+"DAR-001673": [
+"willing_to_raise"
+],
+"DAR-001674": [
+"unreachable_try_later"
+],
+"DAR-001675": [
+"unreachable_try_later"
+],
+"DAR-001676": [
+"auto_topup_in_place"
+],
+"DAR-001677": [
+"willing_to_raise"
+],
+"DAR-001678": [
+"capacity_limited"
+],
+"DAR-001679": [
+"auto_topup_in_place"
+],
+"DAR-001680": [
+"unreachable_try_later"
+],
+"DAR-001681": [
+"unreachable_try_later"
+],
+"DAR-001682": [
+"self_served_raise_done"
+],
+"DAR-001683": [
+"link_or_trust_confusion"
+],
+"DAR-001684": [
+"willing_to_raise"
+],
+"DAR-001685": [
+"willing_to_raise"
+],
+"DAR-001686": [
+"unreachable_try_later"
+],
+"DAR-001687": [
+"willing_to_raise",
+"link_or_trust_confusion"
+],
+"DAR-001688": [
+"capacity_limited"
+],
+"DAR-001689": [
+"unreachable_try_later"
+],
+"DAR-001690": [
+"link_or_trust_confusion"
+],
+"DAR-001691": [
+"willing_to_raise"
+],
+"DAR-001692": [
+"unreachable_try_later"
+],
+"DAR-001693": [
+"declined_no_reason"
+],
+"DAR-001694": [
+"unreachable_try_later"
+],
+"DAR-001695": [
+"capacity_limited"
+],
+"DAR-001696": [
+"unreachable_try_later"
+],
+"DAR-001697": [
+"willing_to_raise"
+],
+"DAR-001698": [
+"self_served_raise_done"
+],
+"DAR-001699": [
+"link_or_trust_confusion",
+"capacity_limited"
+],
+"DAR-001700": [
+"link_or_trust_confusion"
+],
+"DAR-001701": [
+"declined_no_reason"
+],
+"DAR-001702": [
+"willing_to_raise"
+],
+"DAR-001703": [
+"willing_to_raise"
+],
+"DAR-001704": [
+"auto_topup_in_place",
+"capacity_limited"
+],
+"DAR-001705": [
+"willing_to_raise",
+"capacity_limited"
+],
+"DAR-001706": [
+"capacity_limited"
+],
+"DAR-001707": [
+"alert_fatigue_opt_out"
+],
+"DAR-001708": [
+"unreachable_try_later"
+],
+"DAR-001709": [
+"willing_to_raise"
+],
+"DAR-001710": [
+"new_or_changed_deal"
+],
+"DAR-001711": [
+"new_or_changed_deal"
+],
+"DAR-001712": [
+"alert_fatigue_opt_out"
+],
+"DAR-001713": [
+"unreachable_try_later"
+],
+"DAR-001714": [
+"unreachable_try_later"
+],
+"DAR-001715": [
+"willing_to_raise"
+],
+"DAR-001716": [
+"unreachable_try_later"
+],
+"DAR-001717": [
+"auto_topup_in_place"
+],
+"DAR-001718": [
+"willing_to_raise"
+],
+"DAR-001719": [
+"willing_to_raise",
+"capacity_limited"
+],
+"DAR-001720": [
+"declined_no_reason"
+],
+"DAR-001721": [
+"unreachable_try_later"
+],
+"DAR-001722": [
+"declined_no_reason"
+],
+"DAR-001723": [
+"link_or_trust_confusion"
+],
+"DAR-001724": [
+"unreachable_try_later"
+],
+"DAR-001725": [
+"declined_no_reason"
+],
+"DAR-001726": [
+"auto_topup_in_place",
+"alert_fatigue_opt_out"
+],
+"DAR-001727": [
+"willing_to_raise"
+],
+"DAR-001728": [
+"capacity_limited"
+],
+"DAR-001729": [
+"willing_to_raise"
+],
+"DAR-001730": [
+"auto_topup_in_place"
+],
+"DAR-001731": [
+"willing_to_raise"
+],
+"DAR-001732": [
+"unreachable_try_later"
+],
+"DAR-001733": [
+"declined_no_reason"
+],
+"DAR-001734": [
+"alert_fatigue_opt_out"
+],
+"DAR-001735": [
+"unreachable_try_later"
+],
+"DAR-001736": [
+"link_or_trust_confusion"
+],
+"DAR-001737": [
+"unreachable_try_later"
+],
+"DAR-001738": [
+"new_or_changed_deal"
+],
+"DAR-001739": [
+"willing_to_raise",
+"capacity_limited"
+],
+"DAR-001740": [
+"willing_to_raise"
+],
+"DAR-001741": [
+"alert_fatigue_opt_out"
+],
+"DAR-001742": [
+"unreachable_try_later"
+],
+"DAR-001743": [
+"link_or_trust_confusion"
+],
+"DAR-001744": [
+"willing_to_raise"
+],
+"DAR-001745": [
+"declined_no_reason"
+],
+"DAR-001746": [
+"unreachable_try_later"
+],
+"DAR-001747": [
+"unreachable_try_later"
+],
+"DAR-001748": [
+"unreachable_try_later"
+],
+"DAR-001749": [
+"capacity_limited"
+],
+"DAR-001750": [
+"willing_to_raise"
+],
+"DAR-001751": [
+"willing_to_raise"
+],
+"DAR-001752": [
+"capacity_limited"
+],
+"DAR-001753": [
+"alert_fatigue_opt_out"
+],
+"DAR-001754": [
+"unreachable_try_later"
+],
+"DAR-001755": [
+"alert_fatigue_opt_out"
+],
+"DAR-001756": [
+"new_or_changed_deal"
+],
+"DAR-001757": [
+"link_or_trust_confusion"
+],
+"DAR-001758": [
+"self_served_raise_done"
+],
+"DAR-001759": [
+"willing_to_raise"
+],
+"DAR-001760": [
+"alert_fatigue_opt_out"
+],
+"DAR-001761": [
+"alert_fatigue_opt_out"
+],
+"DAR-001762": [
+"unreachable_try_later"
+],
+"DAR-001763": [
+"new_or_changed_deal"
+],
+"DAR-001764": [
+"self_served_raise_done"
+],
+"DAR-001765": [
+"unreachable_try_later"
+],
+"DAR-001766": [
+"capacity_limited"
+],
+"DAR-001767": [
+"alert_fatigue_opt_out"
+],
+"DAR-001768": [
+"self_served_raise_done"
+],
+"DAR-001769": [
+"alert_fatigue_opt_out"
+],
+"DAR-001770": [
+"auto_topup_in_place"
+],
+"DAR-001771": [
+"declined_no_reason"
+],
+"DAR-001772": [
+"capacity_limited"
+],
+"DAR-001773": [
+"willing_to_raise"
+],
+"DAR-001774": [
+"willing_to_raise"
+],
+"DAR-001775": [
+"willing_to_raise"
+],
+"DAR-001776": [
+"declined_no_reason"
+],
+"DAR-001777": [
+"auto_topup_in_place"
+],
+"DAR-001778": [
+"alert_fatigue_opt_out"
+],
+"DAR-001779": [
+"self_served_raise_done"
+],
+"DAR-001780": [
+"auto_topup_in_place"
+],
+"DAR-001781": [
+"unreachable_try_later"
+],
+"DAR-001782": [
+"link_or_trust_confusion"
+],
+"DAR-001783": [
+"unreachable_try_later"
+],
+"DAR-001784": [
+"unreachable_try_later"
+],
+"DAR-001785": [
+"willing_to_raise"
+],
+"DAR-001786": [
+"new_or_changed_deal"
+],
+"DAR-001787": [
+"self_served_raise_done"
+],
+"DAR-001788": [
+"willing_to_raise"
+],
+"DAR-001789": [
+"capacity_limited"
+],
+"DAR-001790": [
+"capacity_limited"
+],
+"DAR-001791": [
+"declined_no_reason"
+],
+"DAR-001792": [
+"unreachable_try_later"
+],
+"DAR-001793": [
+"declined_no_reason"
+],
+"DAR-001794": [
+"link_or_trust_confusion"
+],
+"DAR-001795": [
+"auto_topup_in_place"
+],
+"DAR-001796": [
+"auto_topup_in_place"
+],
+"DAR-001797": [
+"auto_topup_in_place"
+],
+"DAR-001798": [
+"alert_fatigue_opt_out"
+],
+"DAR-001799": [
+"new_or_changed_deal"
+],
+"DAR-001800": [
+"willing_to_raise"
+],
+"DAR-001801": [
+"willing_to_raise"
+],
+"DAR-001802": [
+"willing_to_raise"
+],
+"DAR-001803": [
+"unreachable_try_later"
+],
+"DAR-001804": [
+"declined_no_reason"
+],
+"DAR-001805": [
+"link_or_trust_confusion"
+],
+"DAR-001806": [
+"unreachable_try_later"
+],
+"DAR-001807": [
+"willing_to_raise",
+"capacity_limited"
+],
+"DAR-001808": [
+"declined_no_reason"
+],
+"DAR-001809": [
+"new_or_changed_deal"
+],
+"DAR-001810": [
+"unreachable_try_later"
+],
+"DAR-001811": [
+"new_or_changed_deal"
+],
+"DAR-001812": [
+"willing_to_raise"
+],
+"DAR-001813": [
+"new_or_changed_deal"
+],
+"DAR-001814": [
+"self_served_raise_done"
+],
+"DAR-001815": [
+"willing_to_raise"
+],
+"DAR-001816": [
+"unreachable_try_later"
+],
+"DAR-001817": [
+"alert_fatigue_opt_out"
+],
+"DAR-001818": [
+"link_or_trust_confusion"
+],
+"DAR-001819": [
+"link_or_trust_confusion"
+],
+"DAR-001820": [
+"unreachable_try_later"
+],
+"DAR-001821": [
+"declined_no_reason"
+],
+"DAR-001822": [
+"auto_topup_in_place"
+],
+"DAR-001823": [
+"link_or_trust_confusion"
+],
+"DAR-001824": [
+"unreachable_try_later"
+],
+"DAR-001825": [
+"unreachable_try_later"
+],
+"DAR-001826": [
+"willing_to_raise"
+],
+"DAR-001827": [
+"willing_to_raise"
+],
+"DAR-001828": [
+"new_or_changed_deal"
+],
+"DAR-001829": [
+"alert_fatigue_opt_out"
+],
+"DAR-001830": [
+"willing_to_raise",
+"capacity_limited"
+],
+"DAR-001831": [
+"unreachable_try_later"
+],
+"DAR-001832": [
+"alert_fatigue_opt_out"
+],
+"DAR-001833": [
+"declined_no_reason"
+],
+"DAR-001834": [
+"link_or_trust_confusion"
+],
+"DAR-001835": [
+"willing_to_raise",
+"capacity_limited"
+],
+"DAR-001836": [
+"willing_to_raise"
+],
+"DAR-001837": [
+"declined_no_reason"
+],
+"DAR-001838": [
+"new_or_changed_deal"
+],
+"DAR-001839": [
+"unreachable_try_later"
+],
+"DAR-001840": [
+"auto_topup_in_place"
+],
+"DAR-001841": [
+"unreachable_try_later"
+],
+"DAR-001842": [
+"alert_fatigue_opt_out"
+],
+"DAR-001843": [
+"unreachable_try_later"
+],
+"DAR-001844": [
+"self_served_raise_done"
+],
+"DAR-001845": [
+"declined_no_reason"
+],
+"DAR-001846": [
+"capacity_limited"
+],
+"DAR-001847": [
+"auto_topup_in_place"
+],
+"DAR-001848": [
+"declined_no_reason"
+],
+"DAR-001849": [
+"alert_fatigue_opt_out"
+],
+"DAR-001850": [
+"unreachable_try_later"
+],
+"DAR-001851": [
+"auto_topup_in_place"
+],
+"DAR-001852": [
+"willing_to_raise"
+],
+"DAR-001853": [
+"alert_fatigue_opt_out",
+"capacity_limited"
+],
+"DAR-001854": [
+"link_or_trust_confusion"
+],
+"DAR-001855": [
+"alert_fatigue_opt_out",
+"capacity_limited"
+],
+"DAR-001856": [
+"capacity_limited"
+],
+"DAR-001857": [
+"willing_to_raise"
+],
+"DAR-001858": [
+"willing_to_raise"
+],
+"DAR-001859": [
+"unreachable_try_later"
+],
+"DAR-001860": [
+"willing_to_raise"
+],
+"DAR-001861": [
+"link_or_trust_confusion"
+],
+"DAR-001862": [
+"new_or_changed_deal"
+],
+"DAR-001863": [
+"unreachable_try_later"
+],
+"DAR-001864": [
+"auto_topup_in_place"
+],
+"DAR-001865": [
+"auto_topup_in_place"
+],
+"DAR-001866": [
+"new_or_changed_deal"
+],
+"DAR-001867": [
+"self_served_raise_done"
+],
+"DAR-001868": [
+"new_or_changed_deal"
+],
+"DAR-001869": [
+"alert_fatigue_opt_out",
+"capacity_limited"
+],
+"DAR-001870": [
+"unreachable_try_later"
+],
+"DAR-001871": [
+"capacity_limited"
+],
+"DAR-001872": [
+"willing_to_raise"
+],
+"DAR-001873": [
+"link_or_trust_confusion"
+],
+"DAR-001874": [
+"auto_topup_in_place"
+],
+"DAR-001875": [
+"unreachable_try_later"
+],
+"DAR-001876": [
+"link_or_trust_confusion"
+],
+"DAR-001877": [
+"unreachable_try_later"
+],
+"DAR-001878": [
+"self_served_raise_done"
+],
+"DAR-001879": [
+"self_served_raise_done"
+],
+"DAR-001880": [
+"auto_topup_in_place"
+],
+"DAR-001881": [
+"declined_no_reason"
+],
+"DAR-001882": [
+"capacity_limited"
+],
+"DAR-001883": [
+"willing_to_raise"
+],
+"DAR-001884": [
+"declined_no_reason"
+],
+"DAR-001885": [
+"willing_to_raise"
+],
+"DAR-001886": [
+"capacity_limited"
+],
+"DAR-001887": [
+"capacity_limited"
+],
+"DAR-001888": [
+"unreachable_try_later"
+],
+"DAR-001889": [
+"link_or_trust_confusion"
+],
+"DAR-001890": [
+"new_or_changed_deal"
+],
+"DAR-001891": [
+"unreachable_try_later"
+],
+"DAR-001892": [
+"unreachable_try_later"
+],
+"DAR-001893": [
+"declined_no_reason"
+],
+"DAR-001894": [
+"willing_to_raise"
+],
+"DAR-001895": [
+"link_or_trust_confusion"
+],
+"DAR-001896": [
+"capacity_limited"
+],
+"DAR-001897": [
+"capacity_limited"
+],
+"DAR-001898": [
+"unreachable_try_later"
+],
+"DAR-001899": [
+"self_served_raise_done"
+],
+"DAR-001900": [
+"self_served_raise_done"
+],
+"DAR-001901": [
+"new_or_changed_deal"
+],
+"DAR-001902": [
+"new_or_changed_deal"
+],
+"DAR-001903": [
+"willing_to_raise"
+],
+"DAR-001904": [
+"unreachable_try_later"
+],
+"DAR-001905": [
+"willing_to_raise"
+],
+"DAR-001906": [
+"declined_no_reason"
+],
+"DAR-001907": [
+"alert_fatigue_opt_out"
+],
+"DAR-001908": [
+"unreachable_try_later"
+],
+"DAR-001909": [
+"declined_no_reason"
+],
+"DAR-001910": [
+"unreachable_try_later"
+],
+"DAR-001911": [
+"willing_to_raise"
+],
+"DAR-001912": [
+"capacity_limited"
+],
+"DAR-001913": [
+"auto_topup_in_place"
+],
+"DAR-001914": [
+"willing_to_raise"
+],
+"DAR-001915": [
+"declined_no_reason"
+],
+"DAR-001916": [
+"capacity_limited"
+],
+"DAR-001917": [
+"willing_to_raise"
+],
+"DAR-001918": [
+"capacity_limited",
+"new_or_changed_deal"
+],
+"DAR-001919": [
+"unreachable_try_later"
+],
+"DAR-001920": [
+"willing_to_raise"
+],
+"DAR-001921": [
+"willing_to_raise"
+],
+"DAR-001922": [
+"declined_no_reason"
+],
+"DAR-001923": [
+"willing_to_raise"
+],
+"DAR-001924": [
+"auto_topup_in_place"
+],
+"DAR-001925": [
+"capacity_limited",
+"new_or_changed_deal"
+],
+"DAR-001926": [
+"link_or_trust_confusion"
+],
+"DAR-001927": [
+"unreachable_try_later"
+],
+"DAR-001928": [
+"willing_to_raise"
+],
+"DAR-001929": [
+"declined_no_reason"
+],
+"DAR-001930": [
+"link_or_trust_confusion"
+],
+"DAR-001931": [
+"capacity_limited"
+],
+"DAR-001932": [
+"unreachable_try_later"
+],
+"DAR-001933": [
+"new_or_changed_deal",
+"capacity_limited"
+],
+"DAR-001934": [
+"unreachable_try_later"
+],
+"DAR-001935": [
+"unreachable_try_later"
+],
+"DAR-001936": [
+"capacity_limited"
+],
+"DAR-001937": [
+"unreachable_try_later"
+],
+"DAR-001938": [
+"willing_to_raise"
+],
+"DAR-001939": [
+"auto_topup_in_place"
+],
+"DAR-001940": [
+"willing_to_raise"
+],
+"DAR-001941": [
+"self_served_raise_done"
+],
+"DAR-001942": [
+"unreachable_try_later"
+],
+"DAR-001943": [
+"willing_to_raise",
+"capacity_limited"
+],
+"DAR-001944": [
+"capacity_limited"
+],
+"DAR-001945": [
+"unreachable_try_later"
+],
+"DAR-001946": [
+"self_served_raise_done"
+],
+"DAR-001947": [
+"new_or_changed_deal"
+],
+"DAR-001948": [
+"self_served_raise_done"
+],
+"DAR-001949": [
+"capacity_limited"
+],
+"DAR-001950": [
+"capacity_limited"
+],
+"DAR-001951": [
+"capacity_limited"
+],
+"DAR-001952": [
+"link_or_trust_confusion"
+],
+"DAR-001953": [
+"unreachable_try_later"
+],
+"DAR-001954": [
+"unreachable_try_later"
+],
+"DAR-001955": [
+"willing_to_raise"
+],
+"DAR-001956": [
+"willing_to_raise"
+],
+"DAR-001957": [
+"willing_to_raise"
+],
+"DAR-001958": [
+"auto_topup_in_place"
+],
+"DAR-001959": [
+"willing_to_raise"
+],
+"DAR-001960": [
+"link_or_trust_confusion"
+],
+"DAR-001961": [
+"unreachable_try_later"
+],
+"DAR-001962": [
+"unreachable_try_later"
+],
+"DAR-001963": [
+"unreachable_try_later"
+],
+"DAR-001964": [
+"willing_to_raise"
+],
+"DAR-001965": [
+"declined_no_reason"
+],
+"DAR-001966": [
+"self_served_raise_done"
+],
+"DAR-001967": [
+"capacity_limited"
+],
+"DAR-001968": [
+"declined_no_reason"
+],
+"DAR-001969": [
+"unreachable_try_later"
+],
+"DAR-001970": [
+"willing_to_raise"
+],
+"DAR-001971": [
+"unreachable_try_later"
+],
+"DAR-001972": [
+"declined_no_reason"
+],
+"DAR-001973": [
+"unreachable_try_later"
+],
+"DAR-001974": [
+"willing_to_raise"
+],
+"DAR-001975": [
+"link_or_trust_confusion"
+],
+"DAR-001976": [
+"alert_fatigue_opt_out"
+],
+"DAR-001977": [
+"self_served_raise_done"
+],
+"DAR-001978": [
+"self_served_raise_done"
+],
+"DAR-001979": [
+"self_served_raise_done"
+],
+"DAR-001980": [
+"willing_to_raise"
+],
+"DAR-001981": [
+"new_or_changed_deal"
+],
+"DAR-001982": [
+"new_or_changed_deal"
+],
+"DAR-001983": [
+"willing_to_raise"
+],
+"DAR-001984": [
+"willing_to_raise"
+],
+"DAR-001985": [
+"capacity_limited"
+],
+"DAR-001986": [
+"unreachable_try_later"
+],
+"DAR-001987": [
+"alert_fatigue_opt_out"
+],
+"DAR-001988": [
+"new_or_changed_deal"
+],
+"DAR-001989": [
+"alert_fatigue_opt_out"
+],
+"DAR-001990": [
+"alert_fatigue_opt_out"
+],
+"DAR-001991": [
+"new_or_changed_deal"
+],
+"DAR-001992": [
+"auto_topup_in_place"
+],
+"DAR-001993": [
+"link_or_trust_confusion"
+],
+"DAR-001994": [
+"willing_to_raise"
+],
+"DAR-001995": [
+"alert_fatigue_opt_out"
+],
+"DAR-001996": [
+"unreachable_try_later"
+],
+"DAR-001997": [
+"self_served_raise_done"
+],
+"DAR-001998": [
+"link_or_trust_confusion"
+],
+"DAR-001999": [
+"auto_topup_in_place",
+"alert_fatigue_opt_out"
+],
+"DAR-002000": [
+"alert_fatigue_opt_out"
+],
+"DAR-002001": [
+"declined_no_reason"
+],
+"DAR-002002": [
+"capacity_limited",
+"new_or_changed_deal"
+],
+"DAR-002003": [
+"willing_to_raise"
+],
+"DAR-002004": [
+"unreachable_try_later"
+],
+"DAR-002005": [
+"link_or_trust_confusion"
+],
+"DAR-002006": [
+"unreachable_try_later"
+],
+"DAR-002007": [
+"unreachable_try_later"
+],
+"DAR-002008": [
+"unreachable_try_later"
+],
+"DAR-002009": [
+"unreachable_try_later"
+],
+"DAR-002010": [
+"capacity_limited"
+],
+"DAR-002011": [
+"link_or_trust_confusion"
+],
+"DAR-002012": [
+"unreachable_try_later"
+],
+"DAR-002013": [
+"unreachable_try_later"
+],
+"DAR-002014": [
+"auto_topup_in_place"
+],
+"DAR-002015": [
+"link_or_trust_confusion"
+],
+"DAR-002016": [
+"link_or_trust_confusion"
+],
+"DAR-002017": [
+"link_or_trust_confusion"
+],
+"DAR-002018": [
+"alert_fatigue_opt_out",
+"declined_no_reason"
+],
+"DAR-002019": [
+"declined_no_reason"
+],
+"DAR-002020": [
+"new_or_changed_deal"
+],
+"DAR-002021": [
+"link_or_trust_confusion"
+],
+"DAR-002022": [
+"link_or_trust_confusion"
+],
+"DAR-002023": [
+"declined_no_reason"
+],
+"DAR-002024": [
+"willing_to_raise"
+],
+"DAR-002025": [
+"alert_fatigue_opt_out"
+],
+"DAR-002026": [
+"capacity_limited"
+],
+"DAR-002027": [
+"alert_fatigue_opt_out"
+],
+"DAR-002028": [
+"new_or_changed_deal"
+],
+"DAR-002029": [
+"willing_to_raise"
+],
+"DAR-002030": [
+"link_or_trust_confusion"
+],
+"DAR-002031": [
+"auto_topup_in_place",
+"capacity_limited"
+],
+"DAR-002032": [
+"willing_to_raise",
+"capacity_limited"
+],
+"DAR-002033": [
+"willing_to_raise",
+"link_or_trust_confusion"
+],
+"DAR-002034": [
+"willing_to_raise"
+],
+"DAR-002035": [
+"self_served_raise_done"
+],
+"DAR-002036": [
+"willing_to_raise"
+],
+"DAR-002037": [
+"link_or_trust_confusion"
+],
+"DAR-002038": [
+"unreachable_try_later"
+],
+"DAR-002039": [
+"unreachable_try_later"
+],
+"DAR-002040": [
+"unreachable_try_later"
+],
+"DAR-002041": [
+"unreachable_try_later"
+],
+"DAR-002042": [
+"auto_topup_in_place",
+"capacity_limited"
+],
+"DAR-002043": [
+"new_or_changed_deal"
+],
+"DAR-002044": [
+"auto_topup_in_place"
+],
+"DAR-002045": [
+"unreachable_try_later"
+],
+"DAR-002046": [
+"link_or_trust_confusion"
+],
+"DAR-002047": [
+"willing_to_raise"
+],
+"DAR-002048": [
+"unreachable_try_later"
+],
+"DAR-002049": [
+"declined_no_reason"
+],
+"DAR-002050": [
+"new_or_changed_deal"
+],
+"DAR-002051": [
+"capacity_limited",
+"new_or_changed_deal"
+],
+"DAR-002052": [
+"self_served_raise_done"
+],
+"DAR-002053": [
+"declined_no_reason"
+],
+"DAR-002054": [
+"auto_topup_in_place"
+],
+"DAR-002055": [
+"link_or_trust_confusion"
+],
+"DAR-002056": [
+"link_or_trust_confusion"
+],
+"DAR-002057": [
+"new_or_changed_deal"
+],
+"DAR-002058": [
+"unreachable_try_later"
+],
+"DAR-002059": [
+"unreachable_try_later"
+],
+"DAR-002060": [
+"willing_to_raise"
+],
+"DAR-002061": [
+"auto_topup_in_place"
+],
+"DAR-002062": [
+"willing_to_raise"
+],
+"DAR-002063": [
+"unreachable_try_later"
+],
+"DAR-002064": [
+"alert_fatigue_opt_out"
+],
+"DAR-002065": [
+"declined_no_reason"
+],
+"DAR-002066": [
+"capacity_limited"
+],
+"DAR-002067": [
+"unreachable_try_later"
+],
+"DAR-002068": [
+"capacity_limited"
+],
+"DAR-002069": [
+"unreachable_try_later"
+],
+"DAR-002070": [
+"capacity_limited"
+],
+"DAR-002071": [
+"self_served_raise_done"
+],
+"DAR-002072": [
+"link_or_trust_confusion"
+],
+"DAR-002073": [
+"link_or_trust_confusion"
+],
+"DAR-002074": [
+"capacity_limited"
+],
+"DAR-002075": [
+"auto_topup_in_place"
+],
+"DAR-002076": [
+"link_or_trust_confusion"
+],
+"DAR-002077": [
+"declined_no_reason"
+],
+"DAR-002078": [
+"alert_fatigue_opt_out"
+],
+"DAR-002079": [
+"alert_fatigue_opt_out"
+],
+"DAR-002080": [
+"auto_topup_in_place"
+],
+"DAR-002081": [
+"new_or_changed_deal"
+],
+"DAR-002082": [
+"alert_fatigue_opt_out"
+],
+"DAR-002083": [
+"willing_to_raise"
+],
+"DAR-002084": [
+"willing_to_raise"
+],
+"DAR-002085": [
+"willing_to_raise"
+],
+"DAR-002086": [
+"declined_no_reason"
+],
+"DAR-002087": [
+"unreachable_try_later"
+],
+"DAR-002088": [
+"alert_fatigue_opt_out"
+],
+"DAR-002089": [
+"willing_to_raise"
+],
+"DAR-002090": [
+"unreachable_try_later"
+],
+"DAR-002091": [
+"auto_topup_in_place",
+"capacity_limited"
+],
+"DAR-002092": [
+"new_or_changed_deal"
+],
+"DAR-002093": [
+"unreachable_try_later"
+],
+"DAR-002094": [
+"new_or_changed_deal"
+],
+"DAR-002095": [
+"declined_no_reason"
+],
+"DAR-002096": [
+"capacity_limited"
+],
+"DAR-002097": [
+"unreachable_try_later"
+],
+"DAR-002098": [
+"willing_to_raise"
+],
+"DAR-002099": [
+"unreachable_try_later"
+],
+"DAR-002100": [
+"alert_fatigue_opt_out"
+],
+"DAR-002101": [
+"willing_to_raise"
+],
+"DAR-002102": [
+"self_served_raise_done"
+],
+"DAR-002103": [
+"willing_to_raise"
+],
+"DAR-002104": [
+"capacity_limited"
+],
+"DAR-002105": [
+"new_or_changed_deal"
+],
+"DAR-002106": [
+"new_or_changed_deal"
+],
+"DAR-002107": [
+"declined_no_reason"
+],
+"DAR-002108": [
+"willing_to_raise"
+],
+"DAR-002109": [
+"new_or_changed_deal"
+],
+"DAR-002110": [
+"unreachable_try_later"
+],
+"DAR-002111": [
+"alert_fatigue_opt_out"
+],
+"DAR-002112": [
+"unreachable_try_later"
+],
+"DAR-002113": [
+"unreachable_try_later"
+],
+"DAR-002114": [
+"capacity_limited"
+],
+"DAR-002115": [
+"declined_no_reason"
+],
+"DAR-002116": [
+"unreachable_try_later"
+],
+"DAR-002117": [
+"link_or_trust_confusion"
+],
+"DAR-002118": [
+"willing_to_raise"
+],
+"DAR-002119": [
+"declined_no_reason"
+],
+"DAR-002120": [
+"new_or_changed_deal",
+"capacity_limited"
+],
+"DAR-002121": [
+"link_or_trust_confusion"
+],
+"DAR-002122": [
+"unreachable_try_later"
+],
+"DAR-002123": [
+"new_or_changed_deal",
+"capacity_limited"
+],
+"DAR-002124": [
+"alert_fatigue_opt_out",
+"capacity_limited"
+],
+"DAR-002125": [
+"willing_to_raise"
+],
+"DAR-002126": [
+"alert_fatigue_opt_out"
+],
+"DAR-002127": [
+"unreachable_try_later"
+],
+"DAR-002128": [
+"declined_no_reason"
+],
+"DAR-002129": [
+"willing_to_raise"
+],
+"DAR-002130": [
+"new_or_changed_deal"
+]
+}

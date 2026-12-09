@@ -15,6 +15,7 @@ export function recommend(s, p = DEFAULT_PARAMS) {
   const quote = s.reply?.text;
   const out = (action, headline, why) => ({ action, headline, why, value, quote });
 
+  if (s.doNotContact && themes.includes('willing_to_raise')) return out('other', 'Marked do-not-contact, but they asked for a raise', 'Their own reply asks for more vouchers. Do not call: ask Ops whether the flag still applies.');
   if (s.doNotContact) return out('skip', 'Do not contact', 'Merchant is marked do-not-contact.');
   if (s.callbackPromised) return out('call', 'Call: you promised a callback', 'Someone told this merchant we would ring. That comes first whatever it is worth.');
   if (s.failedAttempts >= p.maxFailedAttempts) return out('other', 'Paused: too many failed attempts', `${s.failedAttempts} failed attempts. Try another channel or leave it.`);

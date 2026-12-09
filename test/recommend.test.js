@@ -32,3 +32,9 @@ test('break-even is stable under the default params', () => {
   assert.equal(act({ priorMonthlyGp: 170 }), 'skip');
   assert.equal(act({ priorMonthlyGp: 190 }), 'call');
 });
+
+test('do-not-contact merchant who asks for a raise: flag to Ops, never a call', () => {
+  const r = recommend({ ...base, doNotContact: true, reply: { text: 'Increase it please', themes: ['willing_to_raise'] } });
+  assert.equal(r.action, 'other');
+  assert.match(r.why, /Ops/);
+});

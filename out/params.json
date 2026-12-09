@@ -1,0 +1,24 @@
+{
+ "upliftRate": 0.0373,
+ "upliftRateRange90": [
+  0.0345,
+  0.0398
+ ],
+ "upliftRateFebCheck": 0.0209,
+ "upliftRateLow": 0.0209,
+ "upliftRateHigh": 0.0398,
+ "pBigRaise": {
+  "A": 0.068,
+  "B": 0.063,
+  "C": 0.06,
+  "D": 0.062
+ },
+ "excessRefunds": {
+  "A": 223,
+  "B": 19,
+  "C": 1,
+  "D": 0
+ },
+ "minutes": 12,
+ "costPerMinute": 0.45
+}

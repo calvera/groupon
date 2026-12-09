@@ -1,0 +1,38 @@
+[
+ {
+  "name": "auto_topup_in_place",
+  "definition": "Merchant already has an automatic cap top-up, so the sold-out alert needs no action."
+ },
+ {
+  "name": "self_served_raise_done",
+  "definition": "Merchant says they already raised or topped up the cap themselves via the link."
+ },
+ {
+  "name": "willing_to_raise",
+  "definition": "Merchant agrees to or asks for a higher cap or top-up (reply request or rep note recording a raise)."
+ },
+ {
+  "name": "capacity_limited",
+  "definition": "Merchant keeps the cap low because of staff, rooms, diary or past long waits/complaints."
+ },
+ {
+  "name": "declined_no_reason",
+  "definition": "Plain polite refusal of the raise with no stated reason."
+ },
+ {
+  "name": "unreachable_try_later",
+  "definition": "Out-of-office auto-reply, voicemail or no answer; merchant not reachable now."
+ },
+ {
+  "name": "alert_fatigue_opt_out",
+  "definition": "Merchant is annoyed by the sold-out alerts and wants them stopped."
+ },
+ {
+  "name": "link_or_trust_confusion",
+  "definition": "Merchant distrusts, cannot use or does not understand the sold-out email or one-click link and needs human help."
+ },
+ {
+  "name": "new_or_changed_deal",
+  "definition": "Merchant wants to change, reprice, extend or replace the deal or launch a new one; a conversation, not just a cap bump."
+ }
+]

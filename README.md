@@ -1,0 +1,96 @@
+# Sold-outs: who should get a call
+
+A rep tool for today's sold-outs, a money model, a routing change behind one switch, and a holdout to measure it.
+
+## Run it
+
+```
+npm install
+npm test                                   # 26 tests (Node)
+cd routing && python3 -m unittest discover -s tests   # 23 tests (Python, the routing service)
+```
+
+Data pack goes in `data/` (not committed, it holds merchant data).
+
+| What | Command |
+|---|---|
+| Rep tool (phone-friendly) | `REP_TOKEN=secret npm start` then open `http://localhost:3000/?k=secret` |
+| Re-estimate the model | `node scripts/estimate.mjs` (writes `out/params.json`) |
+| Headline number | `node scripts/headline.mjs` |
+| Suppression file + holdout split | `node scripts/gen_suppressions.mjs [date] [out.csv] [holdoutShare]` |
+| Real number from the holdout | `node scripts/holdout_readout.mjs <go-live date>` |
+| Sheet for a rep to check our advice | `node scripts/rep_sheet.mjs` (writes `out/rep_check.csv`) |
+| Check the AI's quotes are verbatim | `node scripts/verify_themes.mjs` |
+
+Reps' marks (agree/disagree with a reason) append to `out/marks.jsonl`.
+
+## What we found
+
+- **Priya's memo is right about the raw gap and wrong about the cause.** Called sold-outs earn £33 GP in the next 30 days, uncalled £18. Reps call the big merchants. Adjusted for the merchant's prior GP, a call attempt adds about **£9.50** (90% range £8.75 to £10.10). In February 2026, when reps called about 75% of everything in every size band, it is about **£5**. We carry that month as the low end.
+- **Calls on auto-replenished deals add nothing.** Weekly, fortnightly and monthly schedules: adjusted uplift −£0.3, +£0.1, +£0.2, each within about ±£1.5. 96% restock anyway. About 21% of sold-outs are on a live schedule.
+- **Small merchants don't pay for the call.** Uplift is about 3.7% of prior monthly GP, a call costs 12 minutes. Break-even is about £150 a month of GP for size C and D, £180 for B and £560 for A (refund risk is heavy there). On today's list 19 of 36 tasks fall below it.
+- **The effect comes from conversations, not attempts.** A call that gets no answer looks like no call.
+- **Big raises cause refunds.** Raising a cap by 1.5x or more is followed by about £223 extra refunds for size-A merchants, £19 for B, about nothing for C and D. About 6% of calls end in such a raise.
+
+## The AI part
+
+No API key was available, so the reading was done by Claude subagents (sessions in `ai-sessions/`), and code checks it.
+
+1. One agent read a sample of 360 texts (merchant replies, rep notes, low-rated reviews, refund reasons), proposed 12 themes with verbatim quotes, labelled the sample, then labelled a separate 240 blind (`out/ai_themes.json`). `verify_themes.mjs` confirms all 60 quotes are exact substrings of the source.
+2. Cue-phrase rules built from those themes failed on negation ("top up not set", "no auto top-up"). Precision for auto_topup was 0.44 on the blind sample, so they are not used.
+3. Four agents labelled all 2,840 merchant replies against a fixed 9-theme codebook. Agreement with the independent labels on the 200 overlapping replies is 98% to 100% per cell (inflated by themes being absent in most cells; disagreements are scattered, not systematic).
+4. Code joins each reply to the sold-out it answers (alerts go out on the sold-out date, so the match is exact) and measures what each theme means for outcomes (`scripts/theme_uplift.mjs`).
+
+What the notes told us:
+
+- Most reply themes **do not** separate call value beyond noise (ranges are wide; replies cover about 6% of sold-outs).
+- "I already raised it via the link" (n=132): uplift about £0. The tool says check the cap first.
+- "Wants to change the deal" (n=192): about £18, range £4 to £28. These are conversations; the tool says call.
+- "We have auto top-up" in the text, with no schedule on file, is **not** a reason to skip (n=98, range −£10 to £38). Only the schedule table is used to suppress.
+- A do-not-contact merchant replied asking for a raise. The tool says ask Ops, not call.
+- Rep notes are mostly written after wins, so they overstate what works. Reviews and refund reasons don't tie to a specific cap. That is why only replies are labelled in bulk.
+
+**Not done: the check against a rep who knows these merchants.** `out/rep_check.csv` is ready for one. Until someone fills it in, treat the advice as unvalidated by a human.
+
+## Decisions
+
+- **Money is plain arithmetic** (`src/value.js`): uplift − rep time − refund risk. Parameters come from `out/params.json`, with the 12 minutes taken from `routing.json`.
+- **Routing change is deliberately narrow:** live auto-replenish schedules only, `merchant_ops` only. The 329 bulk schedules are left alone (159 observations, range −£29 to +£81 per sold-out).
+- **The holdout lives in the file generator, not in routing.** Deals are split by a hash of the deal id (20% holdout by default) and holdout deals are simply left out of the file. Routing needs no extra code and rollback stays one switch.
+- **Promised callbacks always win**, as in today's routing.
+- **Failing safe:** a stale or missing suppression file means tasks come back.
+- Refund risk is charged at face value of the refund. Conservative; see assumptions.
+
+## Assumptions that move the answer
+
+1. **Rep cost £0.45 a minute (about £27 an hour loaded).** My guess. Priya or Finance should replace it. It sets the "don't bother" line and the £ range.
+2. **Refunds count in full on top of GP.** It could not be settled from the data whether `gp_gbp` is already net of refunds. If it is, refund risk is double-counted and more size-A merchants become calls.
+3. **Uplift is proportional to prior GP.** Checked by decile, not proved.
+4. **Rep time freed is spent on other tasks.** There is a backlog today (16 of 36 tasks carried over), so plausible, not measured.
+
+## What it can't do
+
+- It was **not run against Greg's sandbox** (not provided). Tests run against the supplied routing code and the data pack only.
+- The uplift is observational. Adjusting for prior GP removes the largest bias we could see, not all of it. The holdout is the real answer.
+- It can't tell a merchant who will restock by themselves from one who won't, except through the schedule table.
+- The rep tool runs from a file: today's list is the sample file in `routing/input`, and replies and schedules are as of 27 Oct 2026. It is not connected to live data.
+- Marks are stored but do not feed back into the advice.
+- The tool is not hosted. It runs locally behind a token. Hosting it needs a decision on where merchant names may live.
+- The suppression generator is Node. Production may want the same file produced by whatever Ops already run; the CSV format is the contract.
+
+## What we cut, and why
+
+| Cut | Why |
+|---|---|
+| Notes, reviews and refund text mined at scale | Replies are the only text tied to a specific sold-out. Others were sampled only. |
+| Regex rules for themes | Failed on negation. A language model has to read it. |
+| Regression or propensity model for uplift | Decile adjustment, a placebo check and the February month agree on direction. More modelling would not beat a holdout. |
+| Per-rep, per-category and seasonal effects | Not enough time. Possible later from the same table. |
+| Suppressing bulk schedules, small merchants, or "do not bother" themes | Not enough evidence, or a bigger change than a freeze can carry. The tool advises on small merchants; routing does not act on it. |
+| Marks feeding back into the model | Needs volume first. |
+| Hosting | Needs a decision on where merchant data may be served. |
+| Check with a rep, test in sandbox | Needs people and access I did not have. Both are open. |
+
+## Layout
+
+`src/` model, recommendation, server · `public/` phone page · `routing/` the routing service with the change · `scripts/` estimation, generator, readout · `test/` · `out/` AI labels and parameters (rep marks excluded) · `docs/` the two documents for people · `ai-sessions/` raw session logs (check before sharing: they include the pasted brief and an email address).
