@@ -1,5 +1,6 @@
 // Estimate the money-model parameters from history, with a bootstrap range. Writes out/params.json.
 import { writeFileSync } from 'node:fs';
+import { readCsv } from '../src/csv.js';
 import { buildDataset, avg } from '../src/dataset.js';
 
 const rows = buildDataset();
@@ -23,11 +24,20 @@ const arEffect = avg(ar.filter((r) => r.called).map((r) => r.gp30)) - avg(ar.fil
 console.log('auto-replenish raw called-minus-uncalled GP', arEffect.toFixed(2), 'n', ar.length);
 
 // Refund risk: refunds after (vs before) a restock above 1.5x the cap, relative to smaller raises.
+// The 30-day GP is already net of refunds landing inside 30 days (Priya), so that part is taken out of the charge.
+const refundsByMerchant = {};
+for (const x of readCsv('data/refunds.csv')) (refundsByMerchant[x.merchant_id] ??= []).push(x);
+const refundsIn = (r, from, to) => (refundsByMerchant[r.merchantId] ?? [])
+  .filter((x) => { const d = (Date.parse(x.created_at.slice(0, 10)) - Date.parse(r.date)) / 864e5; return d > from && d <= to; })
+  .reduce((t, x) => t + +x.amount_gbp, 0);
 const rf = {};
 for (const s of ['A', 'B', 'C', 'D']) {
   const x = rows.filter((r) => r.restocked && r.before && r.after && r.sizeBand === s);
-  const d = (r) => +r.after.refunds_gbp - +r.before.refunds_gbp;
-  rf[s] = Math.max(0, avg(x.filter((r) => r.newCap / r.cap >= 1.5).map(d)) - avg(x.filter((r) => r.newCap / r.cap < 1.5).map(d)));
+  const big = x.filter((r) => r.newCap / r.cap >= 1.5), small = x.filter((r) => r.newCap / r.cap < 1.5);
+  const excess = (d) => avg(big.map(d)) - avg(small.map(d));
+  const month = excess((r) => +r.after.refunds_gbp - +r.before.refunds_gbp);
+  const inWindow = excess((r) => refundsIn(r, 0, 30) - refundsIn(r, -30, 0));
+  rf[s] = Math.max(0, month - Math.max(0, inWindow));
 }
 const called = rows.filter((r) => r.called);
 const pBigRaise = Object.fromEntries(['A', 'B', 'C', 'D'].map((b) => {

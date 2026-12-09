@@ -69,11 +69,20 @@ def split_suppressed(rows, config, today=None):
     return kept, dropped
 
 
-def build_plan(rows, priors=None, config=None, today=None):
-    """Return (today's list, carried over). Each item is a dict with task and rank details."""
+def plan_day(rows, priors=None, config=None, today=None):
+    """Return (today's list, carried over, suppressed). The suppression file is read once, here."""
     priors = priors or load_priors()
     config = config or load_config()
-    rows, _ = split_suppressed(rows, config, today)
+    rows, dropped = split_suppressed(rows, config, today)
+    return (*_fill_day(rows, priors, config), dropped)
+
+
+def build_plan(rows, priors=None, config=None, today=None):
+    """Return (today's list, carried over). Each item is a dict with task and rank details."""
+    return plan_day(rows, priors, config, today)[:2]
+
+
+def _fill_day(rows, priors, config):
     active = [r for r in rows if is_active(r, config)]
     promised = [r for r in active if r["callback_promised"] == "1"]
     rest = [r for r in active
@@ -96,11 +105,9 @@ def build_plan(rows, priors=None, config=None, today=None):
 
 
 if __name__ == "__main__":
-    rows = load_rows(sys.argv[1])
-    today, carried = build_plan(rows)
+    today, carried, dropped = plan_day(load_rows(sys.argv[1]))
     for item in today:
         print(item["task_id"], item["merchant_name"], item["reason"], item["expected_gp"])
     print(f"carried over: {len(carried)}")
-    _, dropped = split_suppressed(rows, load_config())
     for r, reason in dropped:
         print("suppressed", r["task_id"], r["deal_id"], reason)

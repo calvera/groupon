@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest import mock
 
 from routing import plan
-from routing.plan import build_plan, load_config, load_rows, split_suppressed
+from routing.plan import build_plan, load_config, load_rows, plan_day, split_suppressed
 
 ROOT = Path(__file__).resolve().parent.parent
 ROWS = load_rows(ROOT / "input" / "todays_soldouts.csv")
@@ -80,6 +80,18 @@ class SuppressionTest(unittest.TestCase):
         path = suppression_file(self.tmp.name, [])
         for p in build_plan(ROWS, config=config_with(path), today=TODAY)[0]:
             self.assertEqual({r["task_id"]: r for r in ROWS}[p["task_id"]]["do_not_contact"], "0")
+
+
+class ReadOnceTest(unittest.TestCase):
+    def test_file_is_read_once_per_run_and_listing_matches_plan(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            victim = next(r for r in ROWS if r["callback_promised"] == "0" and r["do_not_contact"] == "0")
+            cfg = config_with(suppression_file(tmp, [victim["deal_id"]]))
+            with mock.patch.object(plan, "load_suppressions", wraps=plan.load_suppressions) as loader:
+                today, carried, dropped = plan_day(ROWS, config=cfg, today=TODAY)
+            self.assertEqual(loader.call_count, 1)
+            self.assertIn(victim["task_id"], [r["task_id"] for r, _ in dropped])
+            self.assertNotIn(victim["task_id"], [p["task_id"] for p in today + carried])
 
 
 class SwitchPrecedenceTest(unittest.TestCase):

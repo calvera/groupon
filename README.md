@@ -7,7 +7,7 @@ A rep tool for today's sold-outs, a money model, a routing change behind one swi
 ```
 npm install
 npm test                                   # 26 tests (Node)
-cd routing && python3 -m unittest discover -s tests   # 23 tests (Python, the routing service)
+cd routing && python3 -m unittest discover -s tests   # 24 tests (Python, the routing service)
 ```
 
 Data pack goes in `data/` (not committed, it holds merchant data).
@@ -23,6 +23,10 @@ Data pack goes in `data/` (not committed, it holds merchant data).
 | Check the AI's quotes are verbatim | `node scripts/verify_themes.mjs` |
 
 Reps' marks (agree/disagree with a reason) append to `out/marks.jsonl`.
+
+## Rollback
+
+Switch `suppress_soldout_tasks` off **in the file where it was switched on**. `routing/config/env_overrides.json` is loaded last and wins over `routing/config/routing.json`, so switching it off in the wrong one changes nothing. It applies from the next overnight run. With the switch off, output is identical to 2.15.0.
 
 ## What we found
 
@@ -73,7 +77,7 @@ Reproduced exactly (`scripts/replicate_memo.mjs`, feedback in `docs/memo-review.
 ## Assumptions that move the answer
 
 1. **Rep cost £0.45 a minute (about £27 an hour loaded).** My guess. Priya or Finance should replace it. It sets the "don't bother" line and the £ range.
-2. **Refunds count in full on top of the 30-day GP.** `gp_30d_after_gbp` nets refunds only inside its 30 days; later ones show in `merchant_months`, which is where the refund risk is measured. A refund is charged at face value, which is conservative. Switch off with `chargeRefundRisk: false` in `src/value.js` to see the effect.
+2. **Refunds count in full on top of GP.** Priya confirms the 30-day GP is net of refunds landing inside that window; later refunds are only in `merchant_months.csv`. Our refund-risk charge uses merchant-level refunds before and after a big raise, which overlaps the window a little. By the refund log, the within-30-days part of the size-A excess is about £50 of £223 (B about £1, C and D nothing), so the charge is overstated by at most that. It would move the size-A break-even from about £535 to about £440 a month of GP; B, C and D barely move. Not changed in the model. What a refund really costs us (full value or only the GP we kept) is open, asked of Dan or Greg's team.
 3. **Uplift is proportional to prior GP.** Checked by decile, not proved.
 4. **Rep time freed is spent on other tasks.** There is a backlog today (16 of 36 tasks carried over), so plausible, not measured.
 
